@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>PRI SYSTEM</title>
+<meta name="theme-color" content="#1d5a3b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PRI SYSTEM">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1d5a3b;--g2:#2f7d53;--gl:#e4efe7;--o:#d8661f;--ol:#fbe9dc;--b:#2a5fa8;--bl:#e3ecf8;--r:#b3261e;--rl:#f9e3e0;--bg:#f5f1e8;--card:#fff;--ink:#1b1b18;--mut:#5f5d56;--line:#e4dfd3}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.5 Prompt,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--g);color:#fff;padding:18px 20px 26px;position:relative}
+.top .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:1px;opacity:.95}
+.top .brand svg{width:28px;height:28px}
+.top .clock{font-size:52px;font-weight:600;line-height:1.05;margin-top:10px;font-variant-numeric:tabular-nums}
+.top .date{font-size:19px;opacity:.9}
+.wrap{padding:16px;max-width:760px;margin:0 auto}
+.card{background:var(--card);border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:0 2px 0 var(--line)}
+.hello{font-size:22px;color:var(--mut)}
+.name{font-size:40px;font-weight:700;line-height:1.1}
+.sub{font-size:18px;color:var(--mut)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{border-radius:16px;padding:14px 16px;background:var(--bg)}
+.box .l{font-size:18px;color:var(--mut)}
+.box .v{font-size:38px;font-weight:700;line-height:1.1}
+.punch{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:130px;border-radius:28px;font-size:38px;font-weight:700;color:#fff;background:var(--g2);box-shadow:0 6px 0 #1b4a31;margin:4px 0 22px}
+.punch.out{background:var(--o);box-shadow:0 6px 0 #9c4512}
+.punch:active{transform:translateY(4px);box-shadow:none}
+.punch:disabled{opacity:.6}
+.punch svg{width:48px;height:48px}
+.hint{text-align:center;font-size:17px;color:var(--mut);margin:-10px 0 18px}
+.msg{border-radius:18px;padding:16px 18px;margin-bottom:16px;font-size:22px;font-weight:500}
+.msg.ok{background:var(--gl);color:#124a2c}
+.msg.err{background:var(--rl);color:var(--r)}
+h2{font-size:28px;margin:0 0 12px}
+.task{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--bg);border-radius:16px;padding:16px;margin-bottom:10px;font-size:24px;min-height:72px}
+.task .dot{flex:none;width:44px;height:44px;border-radius:50%;border:4px solid var(--g2);display:grid;place-items:center;background:#fff}
+.task.done{background:var(--gl)}
+.task.done .dot{background:var(--g2)}
+.task.done .dot svg{display:block}
+.task .dot svg{display:none;width:28px;height:28px}
+.task .tm{margin-left:auto;font-size:18px;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{background:var(--card);border-radius:22px;padding:18px 10px;text-align:center;font-size:21px;font-weight:600;box-shadow:0 2px 0 var(--line);min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.tile svg{width:46px;height:46px}
+.tile .badge{background:var(--o);color:#fff;border-radius:999px;font-size:15px;padding:0 10px}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.offday{background:var(--bl);color:var(--b);border-radius:22px;padding:18px 20px;margin-bottom:16px;font-size:26px;font-weight:700;text-align:center}
+.offday small{display:block;font-size:18px;font-weight:400}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.wk div{border-radius:14px;padding:8px 2px;background:var(--bg);font-size:15px;line-height:1.3}
+.wk div b{display:block;font-size:22px}
+.wk div small{display:block;font-size:14px;letter-spacing:-.3px}
+.wk div.t{box-shadow:0 0 0 3px var(--g2) inset}
+.wk div.o{background:#eceae3;color:var(--mut)}.wk div.h{background:var(--bl);color:var(--b)}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-bottom:8px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;scroll-snap-align:start;height:190px;border-radius:22px;overflow:hidden;padding:0;color:#fff;text-align:left;background:var(--g)}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide .st{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;font-size:24px;font-weight:700;line-height:1.2;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.slide .st i{display:table;font-style:normal;font-size:15px;background:var(--o);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.big-btn:disabled{opacity:.45}
+.dots{display:flex;justify-content:center;gap:6px;margin-bottom:14px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--g)}
+.grow{animation:grow .9s cubic-bezier(.2,1.6,.4,1)}@keyframes grow{from{transform:scale(.3)}to{transform:scale(1)}}
+.photo-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:72px;border-radius:18px;border:3px dashed var(--line);background:#fff;font-size:22px;font-weight:600;color:var(--mut)}
+.photo-prev{width:100%;max-height:260px;object-fit:cover;border-radius:16px;margin-top:10px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.quick button{border-radius:999px;padding:8px 16px;font-size:18px;background:var(--bg);min-height:48px}
+.back{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:10px 20px;font-size:22px;font-weight:600;margin-bottom:14px;box-shadow:0 2px 0 var(--line);min-height:56px}
+.big-btn{width:100%;min-height:72px;border-radius:20px;font-size:26px;font-weight:700;background:var(--g2);color:#fff;box-shadow:0 4px 0 #1b4a31}
+.big-btn.sec{background:#fff;color:var(--g);box-shadow:0 0 0 3px var(--g2) inset}
+label.f{display:block;font-size:20px;font-weight:600;margin:14px 0 6px}
+input.f,select.f,textarea.f{width:100%;font-size:24px;padding:14px 16px;border:3px solid var(--line);border-radius:16px;background:#fff}
+input.f:focus,select.f:focus,textarea.f:focus{outline:none;border-color:var(--g2)}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chip{border-radius:16px;padding:16px 6px;font-size:22px;font-weight:600;background:var(--bg);box-shadow:0 0 0 3px var(--line) inset;min-height:64px}
+.chip.on{background:var(--b);color:#fff;box-shadow:none}
+.names button{display:block;width:100%;text-align:left;background:var(--bg);border-radius:18px;padding:18px 20px;font-size:28px;font-weight:600;margin-bottom:12px;min-height:76px}
+.names button span{display:block;font-size:18px;font-weight:400;color:var(--mut)}
+.pay-total{font-size:52px;font-weight:700;color:var(--g);line-height:1.1}
+.line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:2px dashed var(--line);font-size:21px}
+.line b{font-variant-numeric:tabular-nums}
+.dayrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:20px}
+.dayrow .d{font-weight:700;width:58px;text-align:center;background:var(--bg);border-radius:12px;padding:4px 0;line-height:1.2}
+.dayrow .d small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
+.tag{display:inline-block;border-radius:999px;padding:2px 12px;font-size:16px;font-weight:600;background:var(--gl);color:var(--g)}
+.tag.o{background:var(--ol);color:#8f3f10}.tag.b{background:var(--bl);color:var(--b)}.tag.r{background:var(--rl);color:var(--r)}.tag.m{background:#eee;color:var(--mut)}
+.foot{text-align:center;padding:24px 0 40px}
+.foot a{color:var(--mut);font-size:17px}
+.monthbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.monthbar button{width:60px;height:60px;border-radius:50%;background:#fff;font-size:30px;box-shadow:0 2px 0 var(--line)}
+.monthbar b{font-size:26px}
+/* ขนาดแบบแอปทั่วไป (หน้าพนักงาน) — ย่อทั้งหน้าเท่ากันทุกส่วน */
+body:not(.mgr) .wrap{zoom:.8;padding:14px 14px 8px}
+body:not(.mgr) .top{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:12px 16px 12px;padding-top:max(12px,env(safe-area-inset-top))}
+body:not(.mgr) .top .brand{grid-row:1/3;font-size:15px;gap:8px}
+body:not(.mgr) .top .brand svg{width:24px;height:24px}
+body:not(.mgr) .top .clock{font-size:22px;font-weight:600;margin:0;text-align:right}
+body:not(.mgr) .top .date{font-size:12px;text-align:right;line-height:1.3}
+/* ---------- หน้าแรกพนักงาน แบบแอป ---------- */
+body.apphome{background:#f3f4f1}
+body.apphome .top{display:none}
+body.apphome .wrap{zoom:1;padding:0;max-width:560px}
+body.apphome #foot{padding:18px 0 110px}
+body.apphome #foot a{font-size:13px}
+body.apphome .msg{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;z-index:30;font-size:15px;padding:12px 14px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(150deg,#174d32 0%,#1d5a3b 45%,#3a8a5c 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 62px;border-radius:0 0 30px 30px}
+.hero:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.07);right:-90px;top:-110px}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,209,102,.12);left:-70px;bottom:-90px}
+.hero>*{position:relative;z-index:1}
+.hbar{display:flex;align-items:center;gap:8px}
+.hlogo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;letter-spacing:.5px;margin-right:auto;line-height:1.15}
+.hlogo small{display:block;font-weight:400;font-size:11.5px;opacity:.8;letter-spacing:0}
+.pts{display:flex;align-items:center;gap:6px;background:#fff;color:#7a5200;border-radius:99px;padding:4px 12px 4px 4px;font-size:13px;font-weight:700;min-height:32px}
+.pts i{width:24px;height:24px;border-radius:50%;background:#ffd166;color:#7a5200;display:grid;place-items:center;font-style:normal;font-size:13px}
+.bell{position:relative;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.bell b{position:absolute;top:7px;right:8px;width:9px;height:9px;border-radius:50%;background:#ff5a4e;box-shadow:0 0 0 2px #1d5a3b}
+.hhi{margin-top:18px;font-size:14px;opacity:.85}
+.hname{font-size:24px;font-weight:700;line-height:1.2}
+.hsite{font-size:12.5px;opacity:.85;margin-top:3px}
+.hclock{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:14px}
+.hclock .t{font-size:42px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.hclock .d{font-size:12.5px;opacity:.85;text-align:right;padding-bottom:4px}
+.hio{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.hio div{background:rgba(255,255,255,.13);border-radius:14px;padding:8px 12px;font-size:12px}
+.hio b{display:block;font-size:20px;font-weight:700;line-height:1.3}
+.pbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;margin-top:14px;border-radius:16px;font-size:18px;font-weight:700;background:#fff;color:var(--g);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.pbtn.out{background:#ff8a3d;color:#fff}
+.pbtn:active{transform:scale(.98)}
+.pbtn:disabled{opacity:.7}
+.pbtn svg{width:22px;height:22px}
+.pnote{text-align:center;font-size:11.5px;opacity:.75;margin-top:7px}
+.qa{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);margin:-44px 10px 0}
+.qa button{position:relative;background:none;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;font-weight:500;line-height:1.2}
+.qa .c{width:58px;height:58px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12);display:grid;place-items:center}
+.qa .c svg{width:30px;height:30px}
+.qa .bd{position:absolute;top:-4px;right:6px;background:var(--o);color:#fff;border-radius:99px;font-size:10.5px;padding:0 6px;font-weight:600}
+.emo{font-size:26px;line-height:1}
+.sec{padding:0 16px;margin-top:22px}
+.sec h3{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;margin:0 0 10px}
+.sec h3 .tag{font-size:12px;padding:1px 9px}
+.ac{background:#fff;border-radius:18px;padding:2px 14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.ac .task.trow{display:flex;align-items:center;gap:12px;width:100%;min-height:0;margin:0;padding:13px 0;border-radius:0;background:none;border-bottom:1px solid #eeebe4;font-size:15px;text-align:left}
+.ac .task.trow:last-child{border-bottom:0}
+.trow .ck{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #b9c9bf;display:grid;place-items:center}
+.trow .ck svg{display:none;width:14px;height:14px}
+.trow.done .ck{background:var(--g2);border-color:var(--g2)}
+.trow.done .ck svg{display:block}
+.trow.done .tx{color:var(--mut);text-decoration:line-through}
+.trow .tm{margin-left:auto;font-size:12px;color:var(--mut)}
+body.apphome .car{gap:10px;margin:0 -16px;padding:0 16px;scroll-padding:0 16px}
+body.apphome .slide{flex:0 0 82%;height:132px;border-radius:16px}
+body.apphome .slide .st{font-size:15px;padding:30px 14px 12px}
+body.apphome .slide .st i{font-size:11px;padding:1px 8px;margin-bottom:4px}
+body.apphome .dots{margin:10px 0 0}
+body.apphome .dots i{width:6px;height:6px}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#fff;border-radius:18px;padding:16px 6px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.svc button{background:none;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;line-height:1.3;text-align:center}
+.svc .ic{width:52px;height:52px;border-radius:16px;background:#f5f2ea;display:grid;place-items:center}
+.svc .ic svg{width:30px;height:30px}
+.bday{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#ffe3ec,#fff3cf);border-radius:18px;padding:12px 14px}
+.bday>span{font-size:34px}
+.bday b{display:block;font-size:15px}
+.bday small,.mood2 small,.offday2 small{display:block;font-size:12.5px;color:var(--mut);font-weight:400;line-height:1.4}
+.offday2{background:var(--bl);color:var(--b);border-radius:18px;padding:12px 14px;font-size:15px;font-weight:600}
+.mood2{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.mood2.ask{background:#e9f5ea}
+.mood2>span{font-size:34px;line-height:1}
+.mood2 b{display:block;font-size:15px}
+.mood2 em{margin-left:auto;font-style:normal;font-size:24px;color:var(--g)}
+body.apphome #thx:empty{display:none}
+body.apphome #thx .card{border-radius:18px;padding:14px;font-size:14px}
+body.apphome #thx .card b{font-size:15px!important}
+body.apphome #thx .card div{font-size:14px!important}
+body.apphome .wk div{font-size:11.5px;border-radius:10px;padding:6px 0}
+body.apphome .wk div b{font-size:16px}
+body.apphome .wk div small{font-size:10.5px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.08);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.tabbar button{background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:#8a877e;padding:4px 0}
+.tabbar button svg{width:24px;height:24px}
+.tabbar button.on{color:var(--g);font-weight:600}
+</style>
+
+<header class="top" id="top">
+  <div class="brand"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" fill="#fff" opacity=".18"/><path d="M9 17l5 5 9-11" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="brandName">PRI SYSTEM</span><span id="brandOrg" style="font-weight:400;opacity:.8;letter-spacing:0"></span></div>
+  <div class="clock" id="clock">--:--</div>
+  <div class="date" id="date"></div>
+</header>
+
+<div class="wrap">
+  <div id="msg" class="msg hide"></div>
+  <div id="view"><div class="card" style="font-size:24px">กำลังโหลด...</div></div>
+  <div class="foot" id="foot"><a href="#" id="toMgr">สำหรับหัวหน้า / บัญชี / เจ้าของ</a></div>
+</div>
+
+<style>
+/* ---------- หน้าผู้จัดการ ---------- */
+body.mgr{font-size:18px}
+body.mgr .top{padding:14px 20px 16px}
+body.mgr .top .clock{font-size:30px}
+body.mgr .wrap{max-width:none;padding:16px 20px}
+.mnav{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.mnav button{flex:none;border-radius:999px;padding:10px 18px;font-size:18px;font-weight:600;background:var(--bg);min-height:48px}
+.mnav button.on{background:var(--g);color:#fff}
+.mnav .n{background:var(--o);color:#fff;border-radius:999px;padding:0 8px;font-size:14px;margin-left:4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 2px 0 var(--line)}
+.kpi .l{color:var(--mut);font-size:16px}.kpi .v{font-size:clamp(24px,2.3vw,34px);font-weight:700;line-height:1.15;white-space:nowrap}
+.mt{width:100%;border-collapse:collapse;font-size:17px}
+.mt th,.mt td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.mt th{color:var(--mut);font-weight:500;font-size:15px}
+.mt td.n,.mt th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.btn{border-radius:14px;padding:10px 16px;min-height:48px;font-size:17px;font-weight:600;background:var(--g2);color:#fff}
+.btn.sec{background:var(--gl);color:var(--g)}.btn.del{background:var(--rl);color:var(--r)}.btn.o{background:var(--o)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>*{flex:1 1 150px}
+.row>.btn{flex:0 0 auto}
+input.m,select.m,textarea.m{width:100%;font-size:17px;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:#fff}
+label.m{display:block;font-size:15px;color:var(--mut);margin:10px 0 4px}
+.sub2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.sub2 button{border-radius:12px;padding:8px 14px;font-size:16px;font-weight:600;background:#fff;box-shadow:0 0 0 2px var(--line) inset;min-height:44px}
+.sub2 button.on{background:var(--g);color:#fff;box-shadow:none}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;background:var(--g2)}
+.slip{border:2px solid var(--line);border-radius:18px;padding:18px}
+details summary{cursor:pointer;color:var(--g);font-weight:600;padding:6px 0}
+</style>
+
+<script>
+{
+const MODE = new URLSearchParams(location.search).get('mode') === 'admin' ? 'admin' : 'staff';
+const API = 'https://script.google.com/macros/s/AKfycbxsBOgnosjLb9Pm4jbGYGwhnyskNjsLEY3jxRNYUe28g2mfXDtlVw1_7XiTunOvW_ho/exec';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => Number(n || 0).toLocaleString('th-TH', {maximumFractionDigits: 2});
+const TH_M = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const TH_MF = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const thDate = s => { const [y, m, d] = s.split('-').map(Number); return d + ' ' + TH_M[m - 1] + ' ' + String(y + 543).slice(2); };
+const thMonth = s => { const [y, m] = s.split('-').map(Number); return TH_MF[m - 1] + ' ' + (y + 543); };
+const localDay = () => { const t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };
+const ICON = {
+  in: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>',
+  out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
+  leave: '<svg viewBox="0 0 48 48" fill="none"><rect x="6" y="9" width="36" height="33" rx="6" fill="#e3ecf8"/><rect x="6" y="9" width="36" height="10" rx="5" fill="#2a5fa8"/><path d="M16 5v8M32 5v8" stroke="#2a5fa8" stroke-width="4" stroke-linecap="round"/><path d="M17 31l5 5 9-10" stroke="#2a5fa8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  time: '<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="19" fill="#e4efe7"/><circle cx="24" cy="24" r="19" stroke="#2f7d53" stroke-width="4"/><path d="M24 13v12l8 5" stroke="#2f7d53" stroke-width="4" stroke-linecap="round"/></svg>',
+  pay: '<svg viewBox="0 0 48 48" fill="none"><rect x="4" y="12" width="40" height="26" rx="6" fill="#fbe9dc"/><rect x="4" y="12" width="40" height="26" rx="6" stroke="#d8661f" stroke-width="4"/><circle cx="24" cy="25" r="6" stroke="#d8661f" stroke-width="4"/></svg>',
+  rep: '<svg viewBox="0 0 48 48" fill="none"><path d="M24 5l20 36H4z" fill="#fdecc8" stroke="#c27c0e" stroke-width="4" stroke-linejoin="round"/><path d="M24 18v11" stroke="#c27c0e" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="35" r="2.8" fill="#c27c0e"/></svg>',
+  cam: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
+  gift: '<svg viewBox="0 0 48 48" fill="none"><rect x="6" y="18" width="36" height="24" rx="4" fill="#fff3cf" stroke="#c28a00" stroke-width="4"/><rect x="4" y="12" width="40" height="9" rx="3" fill="#ffd968" stroke="#c28a00" stroke-width="4"/><path d="M24 12v30" stroke="#c28a00" stroke-width="4"/><path d="M24 12c-4-8-14-6-10 0M24 12c4-8 14-6 10 0" stroke="#c28a00" stroke-width="4" stroke-linecap="round"/></svg>',
+  cart: '<svg viewBox="0 0 48 48" fill="none"><path d="M5 8h6l5 24h22l5-16H14" stroke="#2a5fa8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#e3ecf8"/><circle cx="19" cy="39" r="3.5" fill="#2a5fa8"/><circle cx="35" cy="39" r="3.5" fill="#2a5fa8"/></svg>',
+  backA: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>'
+};
+const S = {me: null, token: '', mgr: null, tab: '', sub: {}, month: localDay().slice(0, 7)};
+
+function applyBrand(b) {
+  if (!b) return;
+  S.brand = b;
+  $('brandName').textContent = b.app; document.title = b.app;
+  $('brandOrg').textContent = b.org ? ' · ' + b.org : '';
+  if (b.color) { document.documentElement.style.setProperty('--g', b.color); document.documentElement.style.setProperty('--g2', 'color-mix(in srgb, ' + b.color + ' 82%, white)'); }
+}
+function call(action, p) {
+  return fetch(API, {method: 'POST', body: JSON.stringify({pri: 1, action: action, p: p || {}})})
+    .then(r => r.json(), () => { throw new Error('เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง'); })
+    .then(r => { if (r && r.ok) return r.data; throw new Error(r ? r.error : 'ระบบไม่ตอบ ลองใหม่'); });
+}
+function say(text, ok) { const m = $('msg'); m.textContent = text; m.className = 'msg ' + (ok ? 'ok' : 'err'); window.scrollTo(0, 0); clearTimeout(say.t); if (ok) say.t = setTimeout(clearMsg, 6000); }
+function clearMsg() { $('msg').className = 'msg hide'; }
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+function deviceId() {
+  let id = store('priDevice');
+  if (!id) {
+    const a = new Uint8Array(16); crypto.getRandomValues(a);
+    id = Array.from(a, b => b.toString(16).padStart(2, '0')).join('');
+    store('priDevice', id);
+    if (store('priDevice') !== id) return '';
+  }
+  return id;
+}
+function tick() {
+  const d = new Date();
+  $('clock').textContent = d.toLocaleTimeString('th-TH', {hour: '2-digit', minute: '2-digit'}) + ' น.';
+  $('date').textContent = d.toLocaleDateString('th-TH', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+  if ($('hclock')) { $('hclock').textContent = $('clock').textContent; $('hdate').textContent = d.toLocaleDateString('th-TH', {weekday: 'short', day: 'numeric', month: 'short', year: '2-digit'}); }
+}
+setInterval(tick, 1000); tick();
+new MutationObserver(() => { if (!document.querySelector('#view .hero')) document.body.classList.remove('apphome'); }).observe(document.getElementById('view'), {childList: true});
+function busy(btn, text) { btn.disabled = true; btn.dataset.t = btn.innerHTML; btn.innerHTML = text; }
+function unbusy(btn) { btn.disabled = false; if (btn.dataset.t) btn.innerHTML = btn.dataset.t; }
+const backBtn = () => '<button class="back" id="back">' + ICON.backA + 'กลับหน้าแรก</button>';
+function onBack() { $('back').onclick = () => { clearMsg(); home(S.me); }; }
+
+/* ======================= พนักงาน (ป้าๆ) ======================= */
+async function boot() {
+  const dev = deviceId();
+  if (!dev) { $('view').innerHTML = '<div class="card" style="font-size:24px">มือถือเครื่องนี้เก็บข้อมูลไม่ได้ ลองปิดโหมดไม่ระบุตัวตน (Private) แล้วเปิดใหม่</div>'; return; }
+  try {
+    const d = await call('boot', {deviceId: dev});
+    applyBrand(d.brand);
+    d.me ? home(d.me) : bindView(d.unbound);
+  } catch (e) { $('view').innerHTML = '<div class="card" style="font-size:24px">' + esc(e.message) + '</div>'; }
+}
+
+function bindView(list) {
+  if (!list.length) { $('view').innerHTML = '<div class="card"><h2>ยังไม่มีชื่อให้เลือก</h2><div class="sub">แจ้งหัวหน้าให้เพิ่มชื่อก่อนนะ</div></div>'; return; }
+  $('view').innerHTML = '<div class="card"><h2>ครั้งแรก กดเลือกชื่อของคุณ</h2><div class="sub" style="margin-bottom:14px">มือถือเครื่องนี้จะใช้ได้กับชื่อนี้ชื่อเดียว</div><div class="names">' +
+    list.map(e => '<button data-id="' + esc(e.id) + '">' + esc(e.name) + '<span>' + esc(e.role) + '</span></button>').join('') + '</div></div>' +
+    '<div class="card hide" id="pinBox"><h2 id="pinName"></h2><label class="f" for="pin">ใส่รหัส 4 ตัวที่ได้จากหัวหน้า</label><input class="f" id="pin" inputmode="numeric" maxlength="6" autocomplete="off" style="font-size:40px;letter-spacing:10px;text-align:center"><div style="margin-top:16px"><button class="big-btn" id="pinOk">ยืนยัน</button></div></div>';
+  let pick = null;
+  document.querySelectorAll('.names button').forEach(b => b.onclick = () => {
+    pick = b.dataset.id; $('pinName').textContent = 'คุณคือ ' + b.firstChild.textContent + ' ใช่ไหม'; $('pinBox').classList.remove('hide'); $('pin').focus();
+    $('pinBox').scrollIntoView({behavior: 'smooth'});
+  });
+  $('pinOk').onclick = async () => {
+    const btn = $('pinOk'); busy(btn, 'กำลังบันทึก...'); clearMsg();
+    try { const d = await call('bind', {empId: pick, pin: $('pin').value, deviceId: deviceId()}); say('เรียบร้อย ใช้งานได้เลย', true); home(d.me); }
+    catch (e) { say(e.message); unbusy(btn); }
+  };
+}
+
+function home(me) {
+  S.me = me;
+  document.body.classList.add('apphome');
+  const next = me.state === 'เข้า' ? 'ออก' : 'เข้า';
+  const done = me.tasks.filter(t => t.done).length;
+  const TH_D = ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'];
+  const off = me.dayType === 'holiday' ? '🏖️ วันนี้วันหยุด ' + esc(me.holName) : me.dayType === 'off' ? '🏖️ วันนี้เป็นวันหยุดของคุณ' : '';
+  const brand = S.brand || {};
+  const qa = (id, icon, label, badge) => '<button id="' + id + '"><span class="c">' + icon + '</span>' + label + (badge ? '<span class="bd">' + badge + '</span>' : '') + '</button>';
+  const sv = (id, icon, label) => '<button id="' + id + '"><span class="ic">' + icon + '</span>' + label + '</button>';
+  const IC = {
+    fix: '<svg viewBox="0 0 48 48" fill="none"><circle cx="22" cy="24" r="17" fill="#e4efe7" stroke="#2f7d53" stroke-width="4"/><path d="M22 14v11l6 4" stroke="#2f7d53" stroke-width="4" stroke-linecap="round"/><circle cx="37" cy="36" r="8" fill="#d8661f"/><path d="M34 36h6M37 33v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>',
+    home: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 3 10.4V20a1 1 0 0 0 1 1h5.5v-6h5v6H20a1 1 0 0 0 1-1v-9.6z"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+    wallet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2"/><path d="M6 6l9-3 1.5 3"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>',
+    bell: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>'
+  };
+  $('view').innerHTML =
+    '<section class="hero"><div class="hbar"><span class="hlogo"><svg width="26" height="26" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" fill="#fff" opacity=".2"/><path d="M9 17l5 5 9-11" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + esc(brand.app || 'PRI SYSTEM') + (brand.org ? '<small>' + esc(brand.org) + '</small>' : '') + '</span></span>' +
+      '<button class="pts" id="ptBtn"><i>★</i><span id="ptBadge">– แต้ม</span></button><button class="bell" id="bellBtn" aria-label="ข่าวสาร">' + IC.bell + '<b id="bellDot" class="hide"></b></button></div>' +
+      '<div class="hhi">สวัสดีค่ะ</div><div class="hname">' + esc(me.name) + '</div>' +
+      '<div class="hsite">' + (me.siteName ? '📍 ' + esc(me.siteName) + (me.coverForName ? ' (แทน' + esc(me.coverForName) + ')' : '') + ' · ' : '') + 'เวลางาน ' + esc(me.start) + '–' + esc(me.end) + ' น.</div>' +
+      '<div class="hclock"><span class="t" id="hclock"></span><span class="d" id="hdate"></span></div>' +
+      '<div class="hio"><div>เข้างาน<b>' + (esc(me.inTime) || '—') + '</b></div><div>ออกงาน<b>' + (esc(me.outTime) || '—') + '</b></div></div>' +
+      '<button class="pbtn' + (next === 'ออก' ? ' out' : '') + '" id="punchBtn">' + (next === 'ออก' ? ICON.out : ICON.in) + 'กด' + next + 'งาน</button>' +
+      '<div class="pnote">เปิด GPS ไว้ และต้องอยู่ที่หน้างาน</div></section>' +
+    '<div class="qa">' + qa('tLeave', ICON.leave, 'ขอลา', me.pendingLeaves ? 'รอ ' + me.pendingLeaves : '') + qa('tFix', IC.fix, 'ขอแก้เวลา') + qa('tRep', ICON.rep, 'แจ้งของหมด') +
+      (me.canOrder ? qa('tOrd', ICON.cart, 'เบิกของ') : qa('tMan', '<span class="emo">📘</span>', 'คู่มือ')) + '</div>' +
+    (me.birthday ? '<div class="sec"><div class="bday"><span>🎂</span><div><b>สุขสันต์วันเกิด ' + esc(me.name) + '</b><small>ขอให้มีความสุข สุขภาพแข็งแรง ทีมรักคุณ 💛 · ได้แต้มพิเศษแล้ว</small></div></div></div>' : '') +
+    (off ? '<div class="sec"><div class="offday2">' + off + '<small>ถ้ามาทำงานก็กดลงเวลาได้ตามปกติ</small></div></div>' : '') +
+    (me.tasks.length ? '<div class="sec"><h3>งานวันนี้ <span class="tag">' + done + '/' + me.tasks.length + '</span></h3><div class="ac">' +
+      me.tasks.map(t => '<button class="task trow' + (t.done ? ' done' : '') + '" data-t="' + esc(t.id) + '"><span class="ck">' + ICON.check + '</span><span class="tx">' + esc(t.name) + (t.photo && !t.done ? ' 📷' : '') + '</span>' + (t.time ? '<span class="tm">' + esc(t.time) + '</span>' : '') + '</button>').join('') + '</div></div>' : '') +
+    '<div class="sec" id="bnrSec"><h3>ข่าว & สิทธิพิเศษ</h3><div id="bnr"></div></div>' +
+    (me.mood ? '<div class="sec">' + (me.mood.answered
+      ? '<div class="mood2"><span>' + me.mood.plant.e + '</span><div><b>ต้นไม้ใจของฉัน</b><small>' + esc(me.mood.plant.t) + ' · รดน้ำแล้ว ' + me.mood.days + ' วัน · พรุ่งนี้มาใหม่นะ</small></div></div>'
+      : '<button class="mood2 ask" id="moodBtn"><span>' + me.mood.plant.e + '</span><div><b>ใจวันนี้เป็นไง? 💧</b><small>ตอบ 2 ข้อ รดน้ำต้นไม้ +1 แต้ม</small></div><em>›</em></button>') + '</div>' : '') +
+    '<div class="sec"><h3>บริการเพิ่มเติม</h3><div class="svc">' + sv('tPerk', ICON.gift, 'แต้ม &<br>ลุ้นรางวัล') + sv('tTime', ICON.time, 'เวลา<br>ของฉัน') + sv('tPay', ICON.pay, 'ค่าแรง<br>ของฉัน') +
+      (me.canOrder ? sv('tMan', '<span class="emo">📘</span>', 'คู่มือ<br>การทำงาน') : sv('tRep2', ICON.rep, 'แจ้ง<br>ของเสีย')) + '</div></div>' +
+    '<div id="thx" class="sec"></div>' +
+    '<div class="sec"><h3>ตารางงาน 7 วัน</h3><div class="ac" style="padding:12px"><div class="wk">' + (me.week || []).map((d, i) => {
+      const cls = (i === 0 ? 't ' : '') + (d.type === 'holiday' ? 'h' : d.type === 'off' ? 'o' : '');
+      return '<div class="' + cls + '">' + TH_D[new Date(d.date + 'T12:00:00Z').getUTCDay()] + '<b>' + Number(d.date.slice(8)) + '</b>' + '<small>' + (d.type === 'work' ? esc(d.start.replace(/^0/, '')) : 'หยุด') + '</small></div>';
+    }).join('') + '</div>' + ((me.week || []).some(d => d.note) ? '<div class="sub" style="margin-top:10px;font-size:13px">' + me.week.filter(d => d.note).map(d => thDate(d.date) + ': ' + esc(d.note)).join('<br>') + '</div>' : '') + '</div></div>' +
+    '<nav class="tabbar"><button class="on">' + IC.home + 'หน้าแรก</button><button id="nbTime">' + IC.clock + 'เวลา</button><button id="nbPay">' + IC.wallet + 'ค่าแรง</button><button id="nbPerk">' + IC.star + 'แต้ม</button></nav>';
+  tick();
+  $('punchBtn').onclick = () => punch(next);
+  document.querySelectorAll('.task').forEach(b => b.onclick = () => toggleTask(b));
+  const on = (id, f) => { if ($(id)) $(id).onclick = f; };
+  on('tLeave', leaveView); on('tFix', fixRequestView); on('tRep', reportView); on('tRep2', reportView); on('tOrd', orderView);
+  on('tMan', () => manualsView()); on('tPerk', perksView); on('ptBtn', perksView); on('nbPerk', perksView);
+  on('tTime', () => monthView('time')); on('nbTime', () => monthView('time'));
+  on('tPay', () => monthView('pay')); on('nbPay', () => monthView('pay'));
+  on('moodBtn', moodView);
+  on('bellBtn', () => { const n = ((S.perks || {}).news || []).find(x => !x.read) || ((S.perks || {}).news || [])[0]; n ? newsView(n.id) : perksView(); });
+  loadPerks();
+}
+
+function punch(type) {
+  const btn = $('punchBtn'); busy(btn, 'กำลังหาตำแหน่ง...'); clearMsg();
+  if (!navigator.geolocation) { say('มือถือนี้ไม่รองรับ GPS'); unbusy(btn); return; }
+  navigator.geolocation.getCurrentPosition(async pos => {
+    btn.innerHTML = 'กำลังบันทึก...';
+    try {
+      const d = await call('punch', {deviceId: deviceId(), type: type, lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy});
+      home(d.me); say('✓ ' + type + 'งานแล้ว เวลา ' + d.time + ' น.', true);
+    } catch (e) { say(e.message); if (/ยังไม่ได้ผูก|รีเซ็ต/.test(e.message)) boot(); else unbusy(btn); }
+  }, err => {
+    say(err.code === 1 ? 'ยังไม่ได้อนุญาตตำแหน่ง ไปที่ ตั้งค่ามือถือ แล้วอนุญาตตำแหน่งให้เบราว์เซอร์ แล้วกดใหม่' : 'หาตำแหน่งไม่เจอ ออกมาที่โล่งแล้วกดใหม่');
+    unbusy(btn);
+  }, {enableHighAccuracy: true, timeout: 20000, maximumAge: 0});
+}
+
+async function toggleTask(b) {
+  const t = S.me.tasks.find(x => x.id === b.dataset.t);
+  if (t && t.photo && !t.done) { taskPhotoView(t); return; }
+  b.disabled = true;
+  try { const d = await call('toggleTask', {deviceId: deviceId(), taskId: b.dataset.t}); S.me.tasks = d.tasks; home(S.me); }
+  catch (e) { say(e.message); b.disabled = false; }
+}
+
+async function leaveView() {
+  clearMsg();
+  const today = localDay();
+  $('view').innerHTML = backBtn() + '<div class="card"><h2>ขอลา</h2><label class="f">ลาแบบไหน</label><div class="chips" id="lt">' +
+    ['ลาป่วย', 'ลากิจ', 'ลาพักร้อน'].map(t => '<button class="chip" data-v="' + t + '">' + t + '</button>').join('') + '</div>' +
+    '<div class="duo"><div><label class="f" for="lf">ตั้งแต่วันที่</label><input class="f" type="date" id="lf" value="' + today + '"></div><div><label class="f" for="lto">ถึงวันที่</label><input class="f" type="date" id="lto" value="' + today + '"></div></div>' +
+    '<label class="f" for="lr">เหตุผล (ไม่ใส่ก็ได้)</label><input class="f" id="lr" placeholder="เช่น ไม่สบาย">' +
+    '<div style="margin-top:18px"><button class="big-btn" id="lsend">ส่งใบลา</button></div></div>' +
+    '<div class="card"><h2>ใบลาของฉัน</h2><div id="mylv" class="sub">กำลังโหลด...</div></div>';
+  onBack();
+  let type = '';
+  document.querySelectorAll('#lt .chip').forEach(c => c.onclick = () => { type = c.dataset.v; document.querySelectorAll('#lt .chip').forEach(x => x.classList.toggle('on', x === c)); });
+  $('lsend').onclick = async () => {
+    if (!type) { say('กดเลือกก่อนว่า ลาป่วย ลากิจ หรือ ลาพักร้อน'); return; }
+    const btn = $('lsend'); busy(btn, 'กำลังส่ง...');
+    try { const d = await call('requestLeave', {deviceId: deviceId(), type: type, from: $('lf').value, to: $('lto').value, reason: $('lr').value}); S.me.pendingLeaves++; say('ส่งใบลา ' + d.days + ' วันแล้ว รอหัวหน้าอนุมัติ', true); leaveView(); }
+    catch (e) { say(e.message); unbusy(btn); }
+  };
+  try {
+    const L = await call('myLeaves', {deviceId: deviceId()});
+    $('mylv').innerHTML = L.length ? L.map(l => '<div class="dayrow"><span class="d">' + esc(l.days) + '<small>วัน</small></span><span><b>' + esc(l.type) + '</b><br><span class="sub">' + thDate(l.from) + (l.to !== l.from ? ' – ' + thDate(l.to) : '') + '</span></span><span class="tag ' + (l.status === 'อนุมัติ' ? '' : l.status === 'ไม่อนุมัติ' ? 'r' : 'o') + '">' + esc(l.status) + '</span></div>').join('') : 'ยังไม่เคยลา';
+  } catch (e) { $('mylv').textContent = e.message; }
+}
+
+function fixRequestView() {
+  clearMsg();
+  const y = new Date(Date.now() - 864e5), yd = y.getFullYear() + '-' + String(y.getMonth() + 1).padStart(2, '0') + '-' + String(y.getDate()).padStart(2, '0');
+  $('view').innerHTML = backBtn() + '<div class="card"><h2>ขอแก้เวลา</h2><div class="sub" style="margin-bottom:6px">ใส่เวลาที่ถูกต้อง หัวหน้าอนุมัติแล้วจะแก้ให้อัตโนมัติ</div>' +
+    '<label class="f">วันไหน</label><div class="chips" id="fdq" style="grid-template-columns:1fr 1fr"><button class="chip on" data-v="' + localDay() + '">วันนี้</button><button class="chip" data-v="' + yd + '">เมื่อวาน</button></div>' +
+    '<input class="f" type="date" id="fxd" value="' + localDay() + '" style="margin-top:10px">' +
+    '<div class="duo"><div><label class="f" for="fxi">เวลาเข้า</label><input class="f" type="time" id="fxi"></div><div><label class="f" for="fxo">เวลาออก</label><input class="f" type="time" id="fxo"></div></div>' +
+    '<div class="sub">ช่องไหนถูกแล้ว เว้นว่างไว้ได้</div>' +
+    '<label class="f" for="fxr">เหตุผล</label><input class="f" id="fxr" placeholder="เช่น ลืมกดออก / แบตหมด">' +
+    '<div style="margin-top:18px"><button class="big-btn" id="fxs">ส่งคำขอ</button></div></div>';
+  $('back').onclick = () => monthView('time');
+  document.querySelectorAll('#fdq .chip').forEach(c => c.onclick = () => { $('fxd').value = c.dataset.v; document.querySelectorAll('#fdq .chip').forEach(x => x.classList.toggle('on', x === c)); });
+  $('fxs').onclick = async () => {
+    const btn = $('fxs'); busy(btn, 'กำลังส่ง...');
+    try { await call('requestFix', {deviceId: deviceId(), date: $('fxd').value, inTime: $('fxi').value, outTime: $('fxo').value, reason: $('fxr').value}); say('ส่งคำขอแล้ว รอหัวหน้าอนุมัติ', true); monthView('time'); }
+    catch (e) { say(e.message); unbusy(btn); }
+  };
+}
+
+/* ---------- รูป: ย่อก่อนส่ง ---------- */
+function resizePhoto(file, max) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, (max || 1000) / Math.max(img.width, img.height));
+      const cv = document.createElement('canvas'); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(img.src);
+      res(cv.toDataURL('image/jpeg', 0.75));
+    };
+    img.onerror = () => rej(new Error('เปิดรูปไม่ได้'));
+    img.src = URL.createObjectURL(file);
+  });
+}
+const imgTag = (src, h) => src ? '<img src="' + esc(src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:' + (h || 160) + 'px;object-fit:cover;border-radius:16px;background:var(--line)" onerror="this.style.display=\'none\'">' : '';
+
+/* ---------- แบนเนอร์ / ข่าว / แต้ม ---------- */
+async function loadPerks() {
+  try { S.perks = await call('perksHome', {deviceId: deviceId()}); } catch (e) { return; }
+  const P = S.perks, box = $('bnr');
+  if (!box) return;
+  const slides = P.news.map(n => ({kind: 'n', id: n.id, title: n.title, img: n.img, tag: n.mustRead && !n.read ? 'ต้องอ่าน' : ''}))
+    .concat(P.camps.filter(c => c.status === 'เปิด').map(c => ({kind: 'c', id: c.id, title: '🎁 ลุ้น ' + c.prize, img: c.img, tag: c.joined ? 'ร่วมลุ้นแล้ว' : 'กดร่วมลุ้น'})))
+    .concat(P.camps.filter(c => c.won).map(c => ({kind: 'c', id: c.id, title: '🎉 ยินดีด้วย! คุณได้ ' + c.prize, img: c.img, tag: 'ผู้โชคดี'})));
+  box.innerHTML = slides.length ? '<div class="car">' + slides.map((s, i) => '<button class="slide" data-k="' + s.kind + '" data-i="' + esc(s.id) + '" style="' + (s.img ? '' : 'background:linear-gradient(135deg,var(--g),var(--g2))') + '">' +
+    (s.img ? '<img src="' + esc(s.img) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '<span class="st">' + (s.tag ? '<i>' + esc(s.tag) + '</i>' : '') + esc(s.title) + '</span></button>').join('') + '</div>' +
+    (slides.length > 1 ? '<div class="dots">' + slides.map(() => '<i></i>').join('') + '</div>' : '') : '';
+  box.querySelectorAll('.slide').forEach(b => b.onclick = () => b.dataset.k === 'n' ? newsView(b.dataset.i) : perksView());
+  const car = box.querySelector('.car');
+  if (car && slides.length > 1) {
+    const dots = box.querySelectorAll('.dots i');
+    const upd = () => { const i = Math.round(car.scrollLeft / car.clientWidth); dots.forEach((d, j) => d.classList.toggle('on', j === i)); };
+    car.addEventListener('scroll', upd); upd();
+  }
+  const pt = $('ptBadge'); if (pt) pt.textContent = P.points.total + ' แต้ม';
+  if ($('bellDot')) $('bellDot').classList.toggle('hide', !P.news.some(n => !n.read));
+  if ($('bnrSec') && !slides.length) $('bnrSec').remove();
+  if (P.thanks.length && $('thx')) $('thx').innerHTML = '<div class="card" style="background:#fff7e0"><b style="font-size:22px">💛 คำชมล่าสุด</b>' + P.thanks.map(t => '<div style="font-size:20px;margin-top:8px">"' + esc(t.detail) + '"<div class="sub" style="font-size:16px">— ' + esc(t.by) + (t.pts ? ' · +' + t.pts + ' แต้ม' : '') + '</div></div>').join('') + '</div>';
+}
+
+function newsView(id) {
+  const n = (S.perks.news || []).find(x => x.id === id); if (!n) return;
+  clearMsg();
+  $('view').innerHTML = backBtn() + '<div class="card">' + imgTag(n.img, 220) + '<h2 style="margin-top:12px">' + esc(n.title) + '</h2><div style="font-size:21px;white-space:pre-wrap">' + esc(n.body) + '</div>' +
+    (n.link ? '<p><a href="' + esc(n.link) + '" target="_blank" style="font-size:20px">เปิดลิงก์</a></p>' : '') +
+    (n.mustRead ? (n.read ? '<div class="tag" style="margin-top:14px;font-size:18px">✓ อ่านแล้ว</div>' : '<div style="margin-top:18px"><button class="big-btn" id="rd">กดยืนยันว่าอ่านแล้ว</button></div>') : '') + '</div>';
+  onBack();
+  if ($('rd')) $('rd').onclick = async () => { try { await call('markRead', {deviceId: deviceId(), id: id}); n.read = true; say('ขอบคุณค่ะ', true); newsView(id); } catch (e) { say(e.message); } };
+}
+
+async function perksView() {
+  clearMsg();
+  if (!S.perks) await loadPerks();
+  const P = S.perks; if (!P) return;
+  $('view').innerHTML = backBtn() +
+    '<div class="card" style="background:linear-gradient(135deg,var(--g),var(--g2));color:#fff"><div style="font-size:20px;opacity:.9">แต้มของฉัน</div><div style="font-size:60px;font-weight:700;line-height:1">' + P.points.total + '</div>' +
+    '<div style="font-size:17px;opacity:.9">มาตรงเวลา ' + P.points.onTime + ' วัน · งานครบ ' + P.points.fullTasks + ' วัน' + (P.points.extra ? ' · โบนัส/ใช้ไป ' + (P.points.extra > 0 ? '+' : '') + P.points.extra : '') + '</div></div>' +
+    (P.camps.length ? '<h2>กิจกรรมลุ้นรางวัล</h2>' + P.camps.map(c => '<div class="card">' + imgTag(c.img, 150) + '<h2 style="margin:10px 0 4px">' + esc(c.name) + '</h2><div style="font-size:21px">🎁 ' + esc(c.prize) + ' · ' + c.count + ' รางวัล</div>' +
+      (c.body ? '<div class="sub">' + esc(c.body) + '</div>' : '') + '<div class="sub">เงื่อนไข: ' + esc(c.cond) + ' · จับรางวัล ' + thDate(c.drawAt) + '</div>' +
+      (c.status === 'จับแล้ว' ? '<div class="msg ' + (c.won ? 'ok' : '') + '" style="margin:12px 0 0;background:' + (c.won ? '' : 'var(--bg)') + '">' + (c.won ? '🎉 คุณได้รางวัล!' : 'ผู้โชคดี: ' + esc(c.winners)) + '</div>' :
+        (c.why ? '<div style="margin-top:8px"><span class="tag ' + (c.eligible ? '' : 'o') + '">' + (c.eligible ? 'มีสิทธิ์ ✓' : 'ยังไม่มีสิทธิ์') + '</span> <span class="sub">' + esc(c.why) + '</span></div>' : '') +
+        (c.joined ? '<div class="tag" style="margin-top:12px;font-size:20px">✓ ร่วมลุ้นแล้ว รอประกาศผล</div>' : '<div style="margin-top:14px"><button class="big-btn" data-join="' + esc(c.id) + '">ร่วมลุ้น</button></div>')) + '</div>').join('') : '') +
+    (P.rewards.length ? '<h2>แลกของรางวัล</h2><div class="tiles">' + P.rewards.map(r => '<div class="tile" style="padding:12px;min-height:0;justify-content:flex-start">' + imgTag(r.img, 110) + '<div>' + esc(r.name) + '</div><div style="color:var(--o)">' + r.cost + ' แต้ม</div>' +
+      (r.left <= 0 ? '<span class="tag m">หมดแล้ว</span>' : '<button class="btn" style="width:100%;font-size:18px" data-rd="' + esc(r.id) + '"' + (P.points.total < r.cost ? ' disabled' : '') + '>' + (P.points.total < r.cost ? 'แต้มยังไม่พอ' : 'แลก') + '</button>') + '</div>').join('') + '</div>' : '') +
+    (P.points.history.length ? '<div class="card" style="margin-top:16px"><h2>ประวัติแต้ม</h2>' + P.points.history.map(h => '<div class="dayrow" style="grid-template-columns:1fr auto"><span>' + esc(h.type) + (h.detail ? ': ' + esc(h.detail) : '') + '<br><span class="sub" style="font-size:15px">' + esc(h.at) + (h.status ? ' · ' + esc(h.status) : '') + '</span></span><b style="color:' + (h.pts < 0 ? 'var(--r)' : 'var(--g)') + '">' + (h.pts > 0 ? '+' : '') + h.pts + '</b></div>').join('') + '</div>' : '');
+  onBack();
+  document.querySelectorAll('[data-join]').forEach(b => b.onclick = async () => { busy(b, 'กำลังส่ง...'); try { await call('joinDraw', {deviceId: deviceId(), id: b.dataset.join}); say('ร่วมลุ้นแล้ว ขอให้โชคดีนะคะ', true); S.perks = null; perksView(); } catch (e) { say(e.message); unbusy(b); } });
+  document.querySelectorAll('[data-rd]').forEach(b => b.onclick = async () => {
+    if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'กดอีกครั้งเพื่อยืนยัน'; return; }
+    busy(b, 'กำลังแลก...');
+    try { await call('redeem', {deviceId: deviceId(), id: b.dataset.rd}); say('แลกแล้ว หัวหน้าจะเอาของมาให้นะคะ', true); S.perks = null; perksView(); } catch (e) { say(e.message); unbusy(b); }
+  });
+}
+
+/* ---------- เบิกของ (หัวหน้าแม่บ้าน) ---------- */
+async function orderView() {
+  clearMsg();
+  $('view').innerHTML = backBtn() + '<div class="card sub">กำลังโหลดรายการสินค้า...</div>';
+  onBack();
+  let C; try { C = await call('catalog', {deviceId: deviceId()}); } catch (e) { say(e.message); return; }
+  S.cart = S.cart || {};
+  const P = {}; C.products.forEach(p => P[p.code] = p);
+  const cats = [...new Set(C.products.map(p => p.cat))];
+  let cat = '';
+  const draw = () => {
+    const cartCodes = Object.keys(S.cart).filter(k => S.cart[k] > 0 && P[k]);
+    $('view').innerHTML = backBtn() +
+      '<div class="card"><h2>เบิกของ</h2><label class="f" for="oc">พิมพ์รหัสสินค้า</label><input class="f" id="oc" autocomplete="off" autocapitalize="characters" placeholder="เช่น C012" style="text-transform:uppercase;letter-spacing:2px">' +
+      '<div id="ofound"></div></div>' +
+      '<div class="card"><h2 style="font-size:22px">หรือกดเลือกจากรูป</h2>' + (cats.length > 1 ? '<div class="quick" id="ocat">' + ['', ...cats].map(c => '<button data-c="' + esc(c) + '" style="' + (c === cat ? 'background:var(--g);color:#fff' : '') + '">' + (c ? esc(c) : 'ทั้งหมด') + '</button>').join('') + '</div>' : '') +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px">' + C.products.filter(p => !cat || p.cat === cat).map(p => '<button class="tile" data-add="' + esc(p.code) + '" style="padding:10px;min-height:0;font-size:17px;gap:4px;' + (S.cart[p.code] ? 'box-shadow:0 0 0 3px var(--g2) inset' : '') + '">' + (p.img ? imgTag(p.img, 90) : '<div style="height:90px;display:grid;place-items:center;font-size:40px">📦</div>') + '<b>' + esc(p.code) + '</b>' + esc(p.name) + (S.cart[p.code] ? '<span class="badge" style="background:var(--g2)">' + S.cart[p.code] + ' ' + esc(p.unit) + '</span>' : '') + '</button>').join('') + '</div></div>' +
+      '<div class="card"><h2>ตะกร้า (' + cartCodes.length + ' รายการ)</h2>' + (cartCodes.length ? cartCodes.map(k => '<div class="dayrow" style="grid-template-columns:1fr auto"><span><b>' + esc(k) + '</b> ' + esc(P[k].name) + '</span><span style="display:flex;align-items:center;gap:8px"><button class="chip" style="min-height:48px;width:48px;padding:0" data-q="' + esc(k) + '" data-d="-1">−</button><b style="min-width:56px;text-align:center;font-size:24px">' + S.cart[k] + '</b><button class="chip" style="min-height:48px;width:48px;padding:0" data-q="' + esc(k) + '" data-d="1">+</button></span></div>').join('') : '<div class="sub">ยังไม่มีของ</div>') +
+      '<label class="f" for="os">ส่งที่</label><select class="f" id="os">' + C.sites.map(s => '<option value="' + esc(s.id) + '"' + (s.id === (S.oSite || C.mySite) ? ' selected' : '') + '>' + esc(s.name) + '</option>').join('') + '</select>' +
+      '<label class="f">รอบส่ง</label><div class="chips" id="ord">' + C.rounds.slice(0, 3).map(r => '<button class="chip' + (r.date === (S.oDate || C.rounds[0].date) ? ' on' : '') + '" data-v="' + r.date + '">' + thDate(r.date) + '<br><small>' + esc(r.round) + '</small></button>').join('') + '</div>' +
+      '<label class="f" for="on">หมายเหตุ</label><input class="f" id="on" value="' + esc(S.oNote || '') + '" placeholder="เช่น ด่วน">' +
+      '<div style="margin-top:18px"><button class="big-btn" id="osend"' + (cartCodes.length ? '' : ' disabled') + '>ส่งใบเบิก</button></div></div>' +
+      '<div class="card"><h2>ใบเบิกของฉัน</h2><div id="myord" class="sub">กำลังโหลด...</div></div>';
+    onBack();
+    const oc = $('oc');
+    oc.oninput = () => {
+      const k = oc.value.trim().toUpperCase(), p = P[k];
+      $('ofound').innerHTML = !k ? '' : p ? '<div style="display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;margin-top:14px">' + (p.img ? imgTag(p.img, 120) : '<div style="font-size:60px;text-align:center">📦</div>') + '<div><div style="font-size:26px;font-weight:700">' + esc(p.name) + '</div><div class="sub">' + esc(p.code) + ' · หน่วย: ' + esc(p.unit) + '</div><div class="sub" style="color:var(--g)">ถูกตัวไหม? ถ้าใช่ กดเพิ่ม</div></div></div><div style="margin-top:12px"><button class="big-btn" id="oadd">+ เพิ่มลงตะกร้า</button></div>' : '<div class="msg err" style="margin:12px 0 0">ไม่พบรหัส ' + esc(k) + '</div>';
+      if ($('oadd')) $('oadd').onclick = () => { S.cart[k] = (S.cart[k] || 0) + 1; save(); draw(); say('เพิ่ม ' + p.name + ' แล้ว', true); };
+    };
+    const save = () => { S.oSite = $('os').value; S.oNote = $('on').value; };
+    document.querySelectorAll('#ocat button').forEach(b => b.onclick = () => { save(); cat = b.dataset.c; draw(); });
+    document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { save(); S.cart[b.dataset.add] = (S.cart[b.dataset.add] || 0) + 1; draw(); });
+    document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { save(); const k = b.dataset.q; S.cart[k] = Math.max(0, (S.cart[k] || 0) + Number(b.dataset.d)); if (!S.cart[k]) delete S.cart[k]; draw(); });
+    document.querySelectorAll('#ord .chip').forEach(b => b.onclick = () => { save(); S.oDate = b.dataset.v; draw(); });
+    $('osend').onclick = async () => {
+      save(); const btn = $('osend'); busy(btn, 'กำลังส่ง...');
+      try { const r = await call('placeOrder', {deviceId: deviceId(), site: $('os').value, date: S.oDate || C.rounds[0].date, note: $('on').value, items: Object.keys(S.cart).map(k => ({code: k, qty: S.cart[k]}))});
+        S.cart = {}; S.oNote = ''; say('ส่งใบเบิก ' + r.no + ' แล้ว ฝ่ายจัดซื้อได้รับแจ้งแล้ว', true); draw(); }
+      catch (e) { say(e.message); unbusy(btn); }
+    };
+    call('myOrders', {deviceId: deviceId()}).then(O => {
+      $('myord').innerHTML = O.length ? O.map(o => '<div class="dayrow" style="grid-template-columns:1fr auto;align-items:start"><span><b>' + esc(o.no) + '</b> · ' + esc(o.siteName) + '<br><span class="sub" style="font-size:16px">ส่ง ' + thDate(o.date) + ' · ' + o.items.map(i => esc(i.item) + ' ×' + i.qty).join(', ') + '</span></span><span style="text-align:right"><span class="tag ' + (o.status === 'ได้รับแล้ว' ? '' : o.status === 'ส่งแล้ว' ? 'b' : o.status === 'ยกเลิก' ? 'r' : 'o') + '">' + esc(o.status) + '</span>' +
+        (o.status === 'ส่งแล้ว' ? '<br><button class="btn" style="margin-top:6px" data-rcv="' + esc(o.no) + '">ได้รับแล้ว</button>' : '') + '</span></div>').join('') : 'ยังไม่เคยเบิก';
+      document.querySelectorAll('[data-rcv]').forEach(b => b.onclick = async () => { try { await call('confirmReceived', {deviceId: deviceId(), no: b.dataset.rcv}); say('บันทึกว่าได้รับของแล้ว', true); draw(); } catch (e) { say(e.message); } });
+    }).catch(e => { $('myord').textContent = e.message; });
+  };
+  draw();
+}
+
+/* ---------- งานที่ต้องถ่ายรูป ---------- */
+function taskPhotoView(t) {
+  clearMsg();
+  const ph = {before: '', after: ''};
+  $('view').innerHTML = backBtn() + '<div class="card"><h2>' + esc(t.name) + '</h2><div class="sub" style="margin-bottom:10px">ถ่ายรูปไว้เป็นรายงาน หัวหน้าจะเห็นว่าทำเสร็จแล้ว</div>' +
+    ['before', 'after'].map(k => '<label class="f">' + (k === 'before' ? 'รูปก่อนทำ (ไม่ถ่ายก็ได้)' : 'รูปหลังทำเสร็จ ★') + '</label><label class="photo-btn" for="tp_' + k + '">' + ICON.cam + '<span id="tl_' + k + '">กดเพื่อถ่ายรูป</span></label><input type="file" id="tp_' + k + '" accept="image/*" capture="environment" class="hide"><img id="tv_' + k + '" class="photo-prev hide" alt="">').join('') +
+    '<div style="margin-top:18px"><button class="big-btn" id="tsend">✓ งานนี้เสร็จแล้ว</button></div></div>';
+  onBack();
+  ['before', 'after'].forEach(k => $('tp_' + k).onchange = async () => {
+    $('tl_' + k).textContent = 'กำลังย่อรูป...';
+    try { ph[k] = await resizePhoto($('tp_' + k).files[0], 1000); $('tv_' + k).src = ph[k]; $('tv_' + k).classList.remove('hide'); $('tl_' + k).textContent = 'ถ่ายใหม่'; }
+    catch (e) { $('tl_' + k).textContent = 'เปิดรูปไม่ได้ ลองใหม่'; }
+  });
+  $('tsend').onclick = async () => {
+    if (!ph.after) { say('ถ่ายรูปหลังทำเสร็จก่อนนะ'); return; }
+    const b = $('tsend'); busy(b, 'กำลังส่งรูป...');
+    try { const d = await call('toggleTask', {deviceId: deviceId(), taskId: t.id, before: ph.before, after: ph.after}); S.me.tasks = d.tasks; home(S.me); say('เก่งมาก! บันทึกงานพร้อมรูปแล้ว', true); }
+    catch (e) { say(e.message); unbusy(b); }
+  };
+}
+
+/* ---------- เกมต้นไม้ใจ ---------- */
+function moodView() {
+  clearMsg();
+  const M = S.me.mood, ans = [];
+  const step = i => {
+    if (i < M.questions.length) {
+      const q = M.questions[i];
+      $('view').innerHTML = backBtn() + '<div class="card" style="text-align:center"><div style="font-size:64px;line-height:1">' + M.plant.e + '</div><div class="sub">ข้อ ' + (i + 1) + ' / ' + M.questions.length + ' · ตอบแล้วต้นไม้จะโต</div>' +
+        '<h2 style="margin:14px 0 18px;font-size:30px">' + esc(q.q) + '</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">' +
+        q.o.map(o => '<button class="tile" data-s="' + o.s + '" style="min-height:150px;font-size:22px"><span style="font-size:58px;line-height:1">' + o.e + '</span>' + esc(o.t) + '</button>').join('') + '</div></div>';
+      onBack();
+      document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { ans.push(Number(b.dataset.s)); step(i + 1); });
+      return;
+    }
+    $('view').innerHTML = backBtn() + '<div class="card"><h2>อยากบอกอะไรเพิ่มไหม</h2><div class="sub">ไม่ต้องพิมพ์ก็ได้ เจ้าของจะเป็นคนอ่านเอง</div><textarea class="f" id="mn" rows="3" placeholder="เช่น อยากได้ไม้ถูพื้นอันใหม่"></textarea>' +
+      '<div style="margin-top:16px"><button class="big-btn" id="ms">💧 รดน้ำต้นไม้</button></div></div>';
+    onBack();
+    $('ms').onclick = async () => {
+      const b = $('ms'); busy(b, 'กำลังรดน้ำ...');
+      try {
+        const r = await call('answerMood', {deviceId: deviceId(), answers: ans, note: $('mn').value});
+        if (r.mood) S.me.mood = r.mood;
+        const P = S.me.mood.plant;
+        $('view').innerHTML = '<div class="card" style="text-align:center;padding:30px 20px"><div class="grow" style="font-size:120px;line-height:1">' + P.e + '</div><h2 style="margin:12px 0 4px">' + esc(P.t) + '</h2><div class="sub">รดน้ำมาแล้ว ' + S.me.mood.days + ' วัน · +1 แต้ม</div>' +
+          '<div style="font-size:24px;margin:18px 0">' + esc(r.cheer || 'ขอบคุณนะคะ') + '</div><button class="big-btn" id="mdone">กลับหน้าแรก</button></div>';
+        $('mdone').onclick = () => home(S.me);
+      } catch (e) { say(e.message); unbusy(b); }
+    };
+  };
+  step(0);
+}
+
+/* ---------- คู่มือการทำงาน ---------- */
+async function manualsView(id) {
+  clearMsg();
+  if (!S.man) { $('view').innerHTML = backBtn() + '<div class="card sub">กำลังโหลด...</div>'; onBack(); try { S.man = await call('manuals', {deviceId: deviceId()}); } catch (e) { say(e.message); return; } }
+  const m = id && S.man.find(x => x.id === id);
+  if (m) {
+    $('view').innerHTML = '<button class="back" id="mback">' + ICON.backA + 'คู่มือทั้งหมด</button><div class="card">' + imgTag(m.img, 220) + '<h2 style="margin-top:12px">' + esc(m.title) + '</h2>' +
+      m.steps.map((s, i) => '<div style="display:flex;gap:14px;align-items:flex-start;margin:14px 0"><b style="flex:none;width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:22px">' + (i + 1) + '</b><div style="font-size:22px">' + esc(s) + '</div></div>').join('') +
+      (m.video ? '<a class="big-btn" style="display:grid;place-items:center;text-decoration:none" href="' + esc(m.video) + '" target="_blank">▶ ดูวิดีโอ</a>' : '') + '</div>';
+    $('mback').onclick = () => manualsView();
+    return;
+  }
+  const cats = [...new Set(S.man.map(x => x.cat))];
+  $('view').innerHTML = backBtn() + '<h2>คู่มือการทำงาน</h2>' + (S.man.length ? cats.map(c => '<div class="sub" style="margin:10px 0 6px;font-weight:600">' + esc(c) + '</div><div class="tiles">' + S.man.filter(x => x.cat === c).map(x => '<button class="tile" data-m="' + esc(x.id) + '" style="padding:10px;min-height:0;justify-content:flex-start">' + (x.img ? imgTag(x.img, 100) : '<div style="font-size:48px">📘</div>') + esc(x.title) + '</button>').join('') + '</div>').join('') : '<div class="card sub">ยังไม่มีคู่มือ</div>');
+  onBack();
+  document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => manualsView(b.dataset.m));
+}
+
+async function reportView() {
+  clearMsg();
+  $('view').innerHTML = backBtn() + '<div class="card"><h2>แจ้งของหมด / ของเสีย</h2><label class="f">เรื่องอะไร</label><div class="chips" id="rk">' +
+    ['ของหมด', 'ของเสีย', 'อื่นๆ'].map(t => '<button class="chip" data-v="' + t + '">' + t + '</button>').join('') + '</div>' +
+    '<label class="f" for="rt">อะไรหมดหรือเสีย</label><input class="f" id="rt" placeholder="เช่น น้ำยาถูพื้น">' +
+    '<div class="quick" id="rq">' + ['น้ำยาถูพื้น', 'น้ำยาล้างจาน', 'ถุงขยะ', 'กระดาษทิชชู่', 'ไม้ถูพื้น', 'สายยาง', 'เครื่องตัดหญ้า', 'ไฟเสีย', 'น้ำรั่ว'].map(t => '<button>' + t + '</button>').join('') + '</div>' +
+    '<label class="f">ถ่ายรูป (ไม่ถ่ายก็ได้)</label><label class="photo-btn" for="rp">' + ICON.cam + '<span id="rpl">กดเพื่อถ่ายรูป</span></label><input type="file" id="rp" accept="image/*" capture="environment" class="hide"><img id="rpv" class="photo-prev hide" alt="">' +
+    '<div style="margin-top:18px"><button class="big-btn" id="rs">ส่งเรื่อง</button></div></div>' +
+    '<div class="card"><h2>เรื่องที่ฉันแจ้ง</h2><div id="myrep" class="sub">กำลังโหลด...</div></div>';
+  onBack();
+  let kind = '', photo = '';
+  document.querySelectorAll('#rk .chip').forEach(c => c.onclick = () => { kind = c.dataset.v; document.querySelectorAll('#rk .chip').forEach(x => x.classList.toggle('on', x === c)); });
+  document.querySelectorAll('#rq button').forEach(b => b.onclick = () => { $('rt').value = b.textContent; if (!kind) document.querySelector('#rk .chip[data-v="' + (/เสีย|รั่ว/.test(b.textContent) ? 'ของเสีย' : 'ของหมด') + '"]').click(); });
+  $('rp').onchange = () => {
+    const f = $('rp').files[0]; if (!f) return;
+    $('rpl').textContent = 'กำลังย่อรูป...';
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1000 / Math.max(img.width, img.height));
+      const cv = document.createElement('canvas'); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      photo = cv.toDataURL('image/jpeg', 0.72);
+      $('rpv').src = photo; $('rpv').classList.remove('hide'); $('rpl').textContent = 'ถ่ายใหม่';
+      URL.revokeObjectURL(img.src);
+    };
+    img.onerror = () => { $('rpl').textContent = 'เปิดรูปไม่ได้ ลองใหม่'; };
+    img.src = URL.createObjectURL(f);
+  };
+  $('rs').onclick = async () => {
+    if (!kind) { say('กดเลือกก่อนว่า ของหมด ของเสีย หรืออื่นๆ'); return; }
+    const btn = $('rs'); busy(btn, 'กำลังส่ง...');
+    try { await call('requestReport', {deviceId: deviceId(), kind: kind, text: $('rt').value, photo: photo}); say('ส่งเรื่องแล้ว หัวหน้าจะเห็นทันที', true); reportView(); }
+    catch (e) { say(e.message); unbusy(btn); }
+  };
+  try {
+    const R = await call('myReports', {deviceId: deviceId()});
+    $('myrep').innerHTML = R.length ? R.map(r => '<div class="dayrow" style="grid-template-columns:1fr auto"><span><b>' + esc(r.kind) + '</b> ' + esc(r.text) + '<br><span class="sub" style="font-size:16px">' + esc(r.at) + '</span></span><span class="tag ' + (r.status === 'เสร็จแล้ว' ? '' : r.status === 'กำลังจัดการ' ? 'b' : 'o') + '">' + esc(r.status) + '</span></div>').join('') : 'ยังไม่เคยแจ้ง';
+  } catch (e) { $('myrep').textContent = e.message; }
+}
+
+async function monthView(kind) {
+  clearMsg();
+  $('view').innerHTML = backBtn() + (kind === 'time' ? '<button class="big-btn sec" id="askFix" style="margin-bottom:16px">ลืมกด? กดขอแก้เวลา</button>' : '') +
+    '<div class="card"><div class="monthbar"><button id="mp" aria-label="เดือนก่อน">‹</button><b>' + thMonth(S.month) + '</b><button id="mn" aria-label="เดือนถัดไป">›</button></div><div id="mbody" class="sub">กำลังโหลด...</div></div>';
+  onBack();
+  if ($('askFix')) $('askFix').onclick = fixRequestView;
+  const shift = n => { const [y, m] = S.month.split('-').map(Number); const d = new Date(y, m - 1 + n, 1); S.month = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); monthView(kind); };
+  $('mp').onclick = () => shift(-1);
+  $('mn').onclick = () => { if (S.month < localDay().slice(0, 7)) shift(1); };
+  try {
+    const d = await call('myMonth', {deviceId: deviceId(), month: S.month});
+    const t = d.total;
+    if (kind === 'pay') {
+      $('mbody').innerHTML = '<div class="sub">ค่าแรงเดือนนี้ (ถึงวันนี้)</div><div class="pay-total">' + money(t.total) + ' บาท</div>' +
+        '<div class="line"><span>มาทำงาน</span><b>' + t.days + ' วัน</b></div>' +
+        '<div class="line"><span>ค่าแรง</span><b>' + money(t.wage) + '</b></div>' +
+        '<div class="line"><span>ค่าโอที (' + t.otHours + ' ชม.)</span><b>' + money(t.otPay) + '</b></div>' +
+        (t.holidayWork ? '<div class="line"><span>มาทำงานวันหยุด (ได้เพิ่ม)</span><b>' + t.holidayWork + ' วัน</b></div>' : '') +
+        (t.paidHoliday ? '<div class="line"><span>วันหยุดนักขัตฤกษ์ (ได้เงิน)</span><b>' + t.paidHoliday + ' วัน</b></div>' : '') +
+        (t.paidLeave ? '<div class="line"><span>ลาที่ได้เงิน</span><b>' + t.paidLeave + ' วัน</b></div>' : '') +
+        (t.lateDeduct ? '<div class="line"><span>หักมาสาย</span><b>-' + money(t.lateDeduct) + '</b></div>' : '') +
+        (t.missingOut ? '<div class="line" style="color:var(--r)"><span>ลืมกดออก</span><b>' + t.missingOut + ' วัน</b></div>' : '');
+    } else {
+      $('mbody').innerHTML = '<div class="duo" style="margin-bottom:8px"><div class="box"><div class="l">มาทำงาน</div><div class="v">' + t.days + ' <small style="font-size:20px">วัน</small></div></div><div class="box"><div class="l">มาสายรวม</div><div class="v">' + t.lateMin + ' <small style="font-size:20px">นาที</small></div></div></div>' +
+        (d.days.length ? d.days.map(x => { const [, , dd] = x.date.split('-');
+          return '<div class="dayrow"><span class="d">' + Number(dd) + '<small>' + TH_M[Number(x.date.slice(5, 7)) - 1] + '</small></span><span>' +
+            (x.leave ? '<span class="tag b">' + esc(x.leave) + '</span>' : x.paidHoliday ? '<span class="tag b">' + esc(x.holiday) + '</span>' : esc(x.inTime || '—') + ' → ' + esc(x.outTime || '—')) +
+            (x.inTime && (x.dayType === 'holiday' || x.dayType === 'off') ? ' <span class="tag b">วันหยุด</span>' : '') +
+            (x.lateMin ? ' <span class="tag o">สาย ' + x.lateMin + ' น.</span>' : '') + (x.otHours ? ' <span class="tag">OT ' + x.otHours + ' ชม.</span>' : '') + (/ลืม/.test(x.note) ? ' <span class="tag r">ลืมกดออก</span>' : '') +
+            '</span><span></span></div>'; }).join('') : '<div class="sub">เดือนนี้ยังไม่มีบันทึก</div>');
+    }
+  } catch (e) { $('mbody').textContent = e.message; }
+}
+
+/* ======================= ผู้จัดการ ======================= */
+$('toMgr').onclick = e => { e.preventDefault(); startMgr(); };
+
+function startMgr() {
+  document.body.classList.add('mgr');
+  $('foot').classList.add('hide');
+  clearMsg();
+  S.token = store('priToken') || '';
+  if (S.token) loadMgr(); else loginView();
+}
+
+function loginView() {
+  $('view').innerHTML = '<div class="card"><h2>เข้าสู่ระบบ</h2><div class="sub">สำหรับหัวหน้างาน บัญชี และเจ้าของ</div>' +
+    '<label class="m" for="em">อีเมล</label><input class="m" id="em" type="email" autocomplete="email" placeholder="name@company.com">' +
+    '<div class="row" style="margin-top:12px"><button class="btn" id="sendOtp">ส่งรหัสไปที่อีเมล</button></div>' +
+    '<div id="otpBox" class="hide"><label class="m" for="otp">รหัส 6 ตัวในอีเมล</label><input class="m" id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="font-size:28px;letter-spacing:8px"><div class="row" style="margin-top:12px"><button class="btn" id="okOtp">เข้าสู่ระบบ</button></div></div>' +
+    '<details style="margin-top:18px"><summary>เข้าด้วยรหัสเจ้าของ</summary><label class="m" for="opin">รหัสผู้ดูแล</label><input class="m" id="opin" type="password" inputmode="numeric"><div class="row" style="margin-top:10px"><button class="btn sec" id="okPin">เข้า</button></div></details>' +
+    '<div style="margin-top:18px"><a href="#" id="toStaff" class="sub">← กลับหน้าลงเวลา</a></div></div>';
+  $('sendOtp').onclick = async () => {
+    const b = $('sendOtp'); busy(b, 'กำลังส่ง...');
+    try { await call('requestOtp', {email: $('em').value}); say('ถ้าอีเมลนี้มีสิทธิ์ จะได้รหัสภายใน 1 นาที (ดูในถังจดหมายขยะด้วย)', true); $('otpBox').classList.remove('hide'); $('otp').focus(); }
+    catch (e) { say(e.message); }
+    unbusy(b);
+  };
+  $('okOtp').onclick = async () => { try { const d = await call('verifyOtp', {email: $('em').value, code: $('otp').value}); S.token = d.token; store('priToken', d.token); clearMsg(); loadMgr(); } catch (e) { say(e.message); } };
+  $('okPin').onclick = async () => { try { const d = await call('pinLogin', {pin: $('opin').value}); S.token = d.token; store('priToken', d.token); clearMsg(); loadMgr(); } catch (e) { say(e.message); } };
+  $('toStaff').onclick = e => { e.preventDefault(); toStaff(); };
+}
+
+function toStaff() { document.body.classList.remove('mgr'); $('foot').classList.remove('hide'); const n = $('mnav'); if (n) n.remove(); clearMsg(); boot(); }
+
+async function loadMgr() {
+  try {
+    S.mgr = await call('mgrHome', {token: S.token});
+    applyBrand(S.mgr.brand);
+    if (!S.tab || S.mgr.perms.indexOf(S.tab) < 0) S.tab = S.mgr.perms[0];
+    drawNav(); drawTab();
+  } catch (e) {
+    if (/เข้าสู่ระบบ|สิทธิ์|หมดเวลา/.test(e.message)) { store('priToken', null); S.token = ''; loginView(); }
+    say(e.message);
+  }
+}
+
+const TAB_NAME = {dash: 'ภาพรวม', board: 'หน้างาน', today: 'วันนี้', inspect: 'ตรวจงาน', mood: 'ความสุขทีม', leave: 'ใบลา / คำขอ', fix: 'แก้เวลา', tasks: 'งาน', shifts: 'ตารางกะ', reports: 'แจ้งของ', supply: 'เบิกของ / คลัง', perks: 'ข่าว & รางวัล', pay: 'ค่าแรง', settings: 'ตั้งค่า'};
+function drawNav() {
+  let n = $('mnav');
+  if (!n) { n = document.createElement('nav'); n.id = 'mnav'; n.className = 'mnav'; $('top').after(n); }
+  const pend = (S.mgr.leaves || []).filter(l => l.status === 'รออนุมัติ').length;
+  n.innerHTML = S.mgr.perms.map(p => '<button data-t="' + p + '" class="' + (S.tab === p ? 'on' : '') + '">' + TAB_NAME[p] + (p === 'leave' && pend ? '<span class="n">' + pend + '</span>' : '') + (p === 'reports' && S.mgr.openReports ? '<span class="n">' + S.mgr.openReports + '</span>' : '') + '</button>').join('') +
+    '<button data-t="_out">ออกจากระบบ</button>';
+  n.querySelectorAll('button').forEach(b => b.onclick = async () => {
+    if (b.dataset.t === '_out') { try { await call('logout', {token: S.token}); } catch (x) {} store('priToken', null); S.token = ''; n.remove(); loginView(); return; }
+    S.tab = b.dataset.t; clearMsg(); drawNav(); drawTab();
+  });
+}
+
+function act(action, p, okText) {
+  return call(action, Object.assign({token: S.token}, p)).then(r => { if (okText) say(okText, true); return r; }).catch(e => { say(e.message); throw e; });
+}
+const reload = () => loadMgr();
+const subNav = (key, items) => '<div class="sub2">' + items.map(([k, t]) => '<button data-s="' + k + '" class="' + ((S.sub[key] || items[0][0]) === k ? 'on' : '') + '">' + t + '</button>').join('') + '</div>';
+function bindSub(key) { document.querySelectorAll('.sub2 button').forEach(b => b.onclick = () => { S.sub[key] = b.dataset.s; drawTab(); }); }
+const empOpts = sel => S.mgr.emps.map(e => '<option value="' + esc(e.id) + '"' + (sel === e.id ? ' selected' : '') + '>' + esc(e.name) + '</option>').join('');
+
+function drawTab() {
+  const M = S.mgr, v = $('view');
+  const head = '<div class="sub" style="margin-bottom:10px">' + esc(M.user.name || M.user.email) + ' · ' + esc(M.user.role) + '</div>';
+
+  if (S.tab === 'today') {
+    const R = M.todayRows;
+    const came = R.filter(r => r.inTime).length, late = R.filter(r => r.lateMin > 0).length, lv = R.filter(r => r.leave).length;
+    const due = R.filter(r => r.dayType === 'work' || r.inTime).length;
+    const tAll = R.reduce((s, r) => s + r.tasksAll, 0), tDone = R.reduce((s, r) => s + r.tasksDone, 0);
+    v.innerHTML = head + '<div class="kpis"><div class="kpi"><div class="l">มาแล้ว</div><div class="v">' + came + '/' + due + '</div></div><div class="kpi"><div class="l">มาสาย</div><div class="v" style="color:var(--o)">' + late + '</div></div><div class="kpi"><div class="l">ลา</div><div class="v" style="color:var(--b)">' + lv + '</div></div><div class="kpi"><div class="l">งานเสร็จ</div><div class="v">' + tDone + '/' + tAll + '</div></div></div>' +
+      '<div class="card scroll"><table class="mt"><thead><tr><th>ชื่อ</th><th>เข้า</th><th>ออก</th><th>สถานะ</th><th>งานวันนี้</th></tr></thead><tbody>' +
+      R.map(r => { const st = r.leave ? '<span class="tag b">' + esc(r.leave) + '</span>' : (!r.inTime && r.dayType !== 'work') ? '<span class="tag m">' + (r.dayType === 'holiday' ? esc(r.holName) : 'วันหยุด') + '</span>' : !r.inTime ? '<span class="tag m">ยังไม่มา</span>' : r.lateMin ? '<span class="tag o">สาย ' + r.lateMin + ' นาที</span>' : '<span class="tag">ตรงเวลา</span>';
+        const pc = r.tasksAll ? Math.round(r.tasksDone / r.tasksAll * 100) : 0;
+        return '<tr><td><b>' + esc(r.name) + '</b><div class="sub" style="font-size:14px">' + esc(r.role) + ' · ' + esc(r.start) + '–' + esc(r.end) + '</div></td><td>' + (esc(r.inTime) || '—') + '</td><td>' + (esc(r.outTime) || '—') + (M.perms.indexOf('fix') >= 0 ? ' <button class="btn sec" style="min-height:36px;padding:4px 10px" data-fx="' + esc(r.id) + '" title="แก้เวลา">✎</button>' : '') + '</td><td>' + st + '</td><td>' + (r.tasksAll ? '<div class="bar"><i style="width:' + pc + '%"></i></div><span class="sub" style="font-size:14px">' + r.tasksDone + '/' + r.tasksAll + '</span>' : '<span class="sub">—</span>') + '</td></tr>'; }).join('') +
+      '</tbody></table><div class="row" style="margin-top:12px"><button class="btn sec" id="rf">รีเฟรช</button></div></div>';
+    $('rf').onclick = reload;
+    v.querySelectorAll('[data-fx]').forEach(b => b.onclick = () => { S.fixPre = {id: b.dataset.fx, date: M.today}; S.tab = 'fix'; drawNav(); drawTab(); });
+  }
+
+  if (S.tab === 'leave') {
+    const L = M.leaves || [];
+    const pend = L.filter(l => l.status === 'รออนุมัติ'), rest = L.filter(l => l.status !== 'รออนุมัติ');
+    const card = l => '<div class="card"><div class="row" style="align-items:center"><div><b style="font-size:20px">' + esc(l.name) + '</b> <span class="tag ' + (l.type === 'ขอแก้เวลา' ? 'o' : 'b') + '">' + esc(l.type) + '</span><div>' + thDate(l.from) + (l.to !== l.from ? ' – ' + thDate(l.to) : '') + (l.type === 'ขอแก้เวลา' ? ' · ขอเป็น ' + (l.reqIn ? 'เข้า ' + esc(l.reqIn) + ' ' : '') + (l.reqOut ? 'ออก ' + esc(l.reqOut) : '') : ' · ' + l.days + ' วัน') + '</div>' + (l.reason ? '<div class="sub">' + esc(l.reason) + '</div>' : '') + '<div class="sub" style="font-size:14px">ส่งเมื่อ ' + esc(l.sent) + (l.by ? ' · ' + esc(l.status) + 'โดย ' + esc(l.by) : '') + '</div></div>' +
+      (l.status === 'รออนุมัติ' ? '<div class="row" style="flex:0 0 auto"><button class="btn" data-ap="' + esc(l.no) + '">อนุมัติ</button><button class="btn del" data-no="' + esc(l.no) + '">ไม่อนุมัติ</button></div>' : '<span class="tag ' + (l.status === 'อนุมัติ' ? '' : 'r') + '" style="flex:0 0 auto">' + esc(l.status) + '</span>') + '</div></div>';
+    v.innerHTML = head + '<h2>รออนุมัติ (' + pend.length + ')</h2>' + (pend.length ? pend.map(card).join('') : '<div class="card sub">ไม่มีใบลารออนุมัติ</div>') +
+      '<details><summary>ใบลาที่จัดการแล้ว (' + rest.length + ')</summary>' + rest.map(card).join('') + '</details>';
+    v.querySelectorAll('[data-ap]').forEach(b => b.onclick = () => act('approveLeave', {id: b.dataset.ap, status: 'อนุมัติ'}, 'อนุมัติแล้ว').then(reload));
+    v.querySelectorAll('[data-no]').forEach(b => b.onclick = () => act('approveLeave', {id: b.dataset.no, status: 'ไม่อนุมัติ'}, 'บันทึกว่าไม่อนุมัติแล้ว').then(reload));
+  }
+
+  if (S.tab === 'fix') {
+    const pre = S.fixPre || {id: (M.emps[0] || {}).id, date: localDay()};
+    v.innerHTML = head + '<div class="card"><h2>แก้เวลาทำงาน</h2><div class="sub">เลือกชื่อกับวันที่ ระบบจะดึงเวลาเดิมมาให้ แก้แล้วกดบันทึก (เวลาเดิมยังเก็บไว้ในชีตเป็นประวัติ ติดป้ายว่าแก้โดยใคร)</div>' +
+      '<div class="row"><div><label class="m" for="fe">ชื่อ</label><select class="m" id="fe">' + empOpts(pre.id) + '</select></div><div><label class="m" for="fd">วันที่</label><input class="m" type="date" id="fd" value="' + esc(pre.date) + '" max="' + localDay() + '"></div></div>' +
+      '<div id="fcur" class="sub" style="margin-top:10px">กำลังโหลดเวลาเดิม...</div>' +
+      '<div class="row"><div><label class="m" for="fi">เวลาเข้า</label><input class="m" type="time" id="fi"></div><div><label class="m" for="fo">เวลาออก</label><input class="m" type="time" id="fo"></div></div>' +
+      '<label class="m" for="fn">หมายเหตุ</label><input class="m" id="fn" placeholder="เช่น ลืมกดออก / GPS มีปัญหา">' +
+      '<div class="row" style="margin-top:12px"><button class="btn" id="fs">บันทึกเวลาใหม่</button></div></div>' +
+      '<div class="card sub">คำขอแก้เวลาที่ป้าๆ ส่งมา อยู่ในแท็บ "ใบลา / คำขอ" กดอนุมัติแล้วระบบแก้ให้อัตโนมัติ</div>';
+    const load = async () => {
+      $('fcur').textContent = 'กำลังโหลดเวลาเดิม...';
+      try { const d = await act('dayLogs', {id: $('fe').value, date: $('fd').value});
+        $('fi').value = d.inTime; $('fo').value = d.outTime;
+        $('fcur').innerHTML = d.count ? 'เวลาเดิม: เข้า <b>' + (esc(d.inTime) || '—') + '</b> · ออก <b>' + (esc(d.outTime) || '—') + '</b>' + (d.edited ? ' <span class="tag o">เคยแก้แล้ว</span>' : '') : 'วันนี้ยังไม่มีบันทึกเวลา ใส่เวลาเข้า-ออกได้เลย';
+      } catch (e) { $('fcur').textContent = ''; }
+    };
+    $('fe').onchange = load; $('fd').onchange = load; load();
+    $('fs').onclick = () => act('editDay', {id: $('fe').value, date: $('fd').value, inTime: $('fi').value, outTime: $('fo').value, note: $('fn').value}, 'บันทึกเวลาใหม่แล้ว').then(() => { $('fn').value = ''; S.fixPre = null; load(); });
+  }
+
+  if (S.tab === 'tasks') {
+    const sub = S.sub.tasks || 'progress';
+    let h = head + subNav('tasks', [['progress', 'ความคืบหน้าวันนี้'], ['photos', '📷 รายงานรูป'], ['list', 'รายการงาน']]);
+    if (sub === 'photos') { drawPhotoReport(h, v); return; }
+    if (sub === 'progress') {
+      h += M.taskToday.map(p => '<div class="card"><b style="font-size:20px">' + esc(p.name) + '</b> <span class="tag">' + p.tasks.filter(t => t.done).length + '/' + p.tasks.length + '</span>' +
+        (p.tasks.length ? p.tasks.map(t => '<div class="dayrow" style="grid-template-columns:auto 1fr auto"><span class="tag ' + (t.done ? '' : 'm') + '">' + (t.done ? '✓ เสร็จ' : 'ยังไม่ทำ') + '</span><span>' + esc(t.name) + '</span><span class="sub">' + esc(t.time) + '</span></div>').join('') : '<div class="sub">วันนี้ไม่มีงานที่กำหนด</div>') + '</div>').join('');
+      v.innerHTML = h;
+    } else {
+      h += '<div class="card"><h2 id="tfT">เพิ่มงานใหม่</h2><input type="hidden" id="tid"><label class="m" for="tn">ชื่องาน</label><input class="m" id="tn" placeholder="เช่น ถูพื้นห้องนั่งเล่น / รดน้ำต้นไม้หน้าบ้าน">' +
+        '<label class="m">ใครทำ (ไม่เลือก = ทุกคน)</label><div class="row" id="tw">' + M.emps.filter(e => e.active).map(e => '<label style="flex:0 0 auto;font-size:17px"><input type="checkbox" value="' + esc(e.id) + '"> ' + esc(e.name) + '</label>').join('') + '</div>' +
+        '<label class="m">ทำวันไหน (ไม่เลือก = ทุกวัน)</label><div class="row" id="td">' + ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'].map(d => '<label style="flex:0 0 auto;font-size:17px"><input type="checkbox" value="' + d + '"> ' + d + '</label>').join('') + '</div>' +
+        '<label style="display:block;margin-top:10px"><input type="checkbox" id="tph"> ต้องถ่ายรูปก่อน-หลัง (ใช้ทำรายงาน)</label>' +
+        '<div class="row" style="margin-top:12px"><button class="btn" id="ts">บันทึกงาน</button><button class="btn sec" id="tc">ล้าง</button></div></div>' +
+        '<div class="card scroll"><table class="mt"><thead><tr><th>งาน</th><th>ใครทำ</th><th>วัน</th><th></th></tr></thead><tbody>' +
+        (M.tasks.length ? M.tasks.map(t => '<tr><td>' + esc(t.name) + (t.photo ? ' 📷' : '') + (t.active ? '' : ' <span class="tag m">ปิด</span>') + '</td><td>' + esc(t.who ? t.who.split(',').map(id => (M.emps.find(e => e.id === id) || {name: id}).name).join(', ') : 'ทุกคน') + '</td><td>' + esc(t.days || 'ทุกวัน') + '</td><td class="n"><button class="btn sec" data-ed="' + esc(t.id) + '">แก้</button> <button class="btn del" data-dl="' + esc(t.id) + '">ลบ</button></td></tr>').join('') : '<tr><td colspan="4" class="sub">ยังไม่มีงาน</td></tr>') +
+        '</tbody></table></div>';
+      v.innerHTML = h;
+      const fill = t => { $('tid').value = t ? t.id : ''; $('tn').value = t ? t.name : ''; $('tfT').textContent = t ? 'แก้ไขงาน' : 'เพิ่มงานใหม่'; $('tph').checked = !!(t && t.photo);
+        const w = t && t.who ? t.who.split(',') : [], d = t && t.days ? t.days.split(',') : [];
+        document.querySelectorAll('#tw input').forEach(c => c.checked = w.indexOf(c.value) >= 0); document.querySelectorAll('#td input').forEach(c => c.checked = d.indexOf(c.value) >= 0); };
+      $('tc').onclick = () => fill(null);
+      $('ts').onclick = () => act('saveTask', {id: $('tid').value, name: $('tn').value.trim(),
+        who: [...document.querySelectorAll('#tw input:checked')].map(c => c.value).join(','),
+        days: [...document.querySelectorAll('#td input:checked')].map(c => c.value).join(',') || 'ทุกวัน', photo: $('tph').checked}, 'บันทึกงานแล้ว').then(reload);
+      v.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { fill(M.tasks.find(t => t.id === b.dataset.ed)); window.scrollTo(0, 0); });
+      v.querySelectorAll('[data-dl]').forEach(b => b.onclick = () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'ยืนยันลบ'; return; } act('deleteTask', {id: b.dataset.dl}, 'ลบงานแล้ว').then(reload); });
+    }
+    bindSub('tasks');
+  }
+
+  if (S.tab === 'dash') drawDash(head);
+  if (S.tab === 'board') drawBoard(head);
+  if (S.tab === 'supply') drawSupply(head);
+  if (S.tab === 'inspect') drawInspect(head);
+  if (S.tab === 'mood') drawMood(head);
+  if (S.tab === 'perks') drawPerks(head);
+  if (S.tab === 'shifts') drawShifts(head);
+  if (S.tab === 'reports') drawReports(head);
+  if (S.tab === 'pay') drawPay(head);
+  if (S.tab === 'settings') drawSettings(head);
+}
+
+async function drawPay(head) {
+  const v = $('view');
+  const sub = S.sub.pay || 'sum';
+  const day = localDay();
+  S.pf = S.pf || day.slice(0, 8) + '01'; S.pt = S.pt || day;
+  v.innerHTML = head + subNav('pay', [['sum', 'สรุปค่าแรง'], ['slip', 'สลิปรายคน']]) + '<div id="pb" class="card sub">กำลังโหลด...</div>';
+  bindSub('pay');
+  if (sub === 'sum') {
+    try {
+      const d = await act('pay', {from: S.pf, to: S.pt});
+      const total = d.totals.reduce((s, t) => s + t.total, 0), ot = d.totals.reduce((s, t) => s + t.otPay, 0);
+      $('pb').outerHTML = '<div class="card"><div class="row"><div><label class="m" for="pf">ตั้งแต่</label><input class="m" type="date" id="pf" value="' + esc(d.from) + '"></div><div><label class="m" for="pt">ถึง</label><input class="m" type="date" id="pt" value="' + esc(d.to) + '"></div><button class="btn" id="pgo">ดู</button></div></div>' +
+        '<div class="kpis"><div class="kpi"><div class="l">ยอดจ่ายรวม</div><div class="v" style="color:var(--g)">' + money(total) + '</div></div><div class="kpi"><div class="l">ในนั้นเป็นค่า OT</div><div class="v" style="color:var(--o)">' + money(ot) + '</div></div><div class="kpi"><div class="l">คน</div><div class="v">' + d.totals.filter(t => t.days || t.total).length + '</div></div></div>' +
+        '<div class="card scroll"><table class="mt"><thead><tr><th>ชื่อ</th><th class="n">วัน</th><th class="n">ลาได้เงิน</th><th class="n">วันหยุด</th><th class="n">OT ชม.</th><th class="n">ค่าแรง</th><th class="n">ค่า OT</th><th class="n">หักสาย</th><th class="n">รวม</th></tr></thead><tbody>' +
+        d.totals.filter(t => t.days || t.total || t.paidLeave).map(t => '<tr><td><b>' + esc(t.name) + '</b>' + (t.missingOut ? '<br><span class="tag r">ลืมกดออก ' + t.missingOut + ' วัน</span>' : '') + '</td><td class="n">' + t.days + '</td><td class="n">' + t.paidLeave + '</td><td class="n">' + (t.holidayWork ? 'ทำ ' + t.holidayWork : '') + (t.paidHoliday ? (t.holidayWork ? ' · ' : '') + 'หยุด ' + t.paidHoliday : '') + '</td><td class="n">' + t.otHours + '</td><td class="n">' + money(t.wage) + '</td><td class="n">' + money(t.otPay) + '</td><td class="n">' + money(t.lateDeduct) + '</td><td class="n"><b>' + money(t.total) + '</b></td></tr>').join('') +
+        '</tbody></table><div class="row" style="margin-top:12px"><button class="btn sec" id="pws">บันทึกลงแท็บ "สรุป" ใน Sheet</button></div></div>' +
+        '<div class="card"><details><summary>ดูรายวัน (' + d.days.length + ')</summary><div class="scroll"><table class="mt"><thead><tr><th>วันที่</th><th>ชื่อ</th><th>เข้า</th><th>ออก</th><th class="n">OT</th><th class="n">รวม</th><th>หมายเหตุ</th></tr></thead><tbody>' +
+        d.days.map(x => '<tr><td>' + thDate(x.date) + '</td><td>' + esc(x.name) + '</td><td>' + esc(x.inTime) + '</td><td>' + esc(x.outTime) + '</td><td class="n">' + x.otHours + '</td><td class="n">' + money(x.total) + '</td><td class="sub">' + esc(x.note) + '</td></tr>').join('') +
+        '</tbody></table></div></details></div>' +
+        '<p class="sub" style="font-size:15px">กติกา: สายได้ไม่เกิน ' + esc(d.cfg['สายได้ไม่เกิน (นาที)']) + ' นาที · OT เริ่มนับเมื่อเลิกเกิน ' + esc(d.cfg['OT เริ่มนับเมื่อเลิกเกิน (นาที)']) + ' นาที ปัดทีละ ' + esc(d.cfg['ปัด OT ทีละ (นาที)']) + ' นาที · OT ' + esc(d.cfg['ตัวคูณ OT']) + ' เท่าของค่าแรงต่อชั่วโมง (ถ้าไม่ได้ตั้งรายคน) · ลาที่ได้เงิน: ' + esc(d.cfg['ประเภทลาที่ได้ค่าแรง'] || 'ลาป่วย') + '</p>';
+      $('pgo').onclick = () => { S.pf = $('pf').value; S.pt = $('pt').value; drawPay(head); };
+      $('pws').onclick = () => act('writeSummary', {from: S.pf, to: S.pt}).then(r => say('บันทึกสรุป ' + r.rows + ' คนลง Sheet แล้ว', true));
+    } catch (e) { $('pb').textContent = e.message; }
+  } else {
+    const emps = S.mgr.todayRows;
+    $('pb').outerHTML = '<div class="card"><div class="row"><div><label class="m" for="se">ชื่อ</label><select class="m" id="se">' + emps.map(e => '<option value="' + esc(e.id) + '">' + esc(e.name) + '</option>').join('') + '</select></div><div><label class="m" for="sm">เดือน</label><input class="m" type="month" id="sm" value="' + S.month + '"></div><button class="btn" id="sgo">ดูสลิป</button></div></div><div id="slip"></div>';
+    $('sgo').onclick = async () => {
+      try {
+        const s = await act('payslip', {id: $('se').value, month: $('sm').value});
+        const t = s.total;
+        $('slip').innerHTML = '<div class="card slip"><div class="row" style="align-items:center"><div><div class="sub">PRI SYSTEM · สลิปค่าแรง</div><h2 style="margin:0">' + esc(s.emp.name) + '</h2><div class="sub">' + esc(s.emp.role) + ' · ' + thMonth(s.month) + '</div></div><div style="flex:0 0 auto;text-align:right"><div class="sub">รับสุทธิ</div><div class="pay-total" style="font-size:38px">' + money(t.total) + ' ฿</div></div></div>' +
+          '<div class="line"><span>มาทำงาน ' + t.days + ' วัน × ' + money(s.emp.wage) + '</span><b>' + money(t.wage) + '</b></div>' +
+          '<div class="line"><span>ค่า OT ' + t.otHours + ' ชม.</span><b>' + money(t.otPay) + '</b></div>' +
+          (t.holidayWork || t.paidHoliday ? '<div class="line"><span>มาทำงานวันหยุด ' + t.holidayWork + ' วัน · วันหยุดนักขัตฤกษ์ได้เงิน ' + t.paidHoliday + ' วัน</span><b></b></div>' : '') +
+          '<div class="line"><span>ลาที่ได้เงิน ' + t.paidLeave + ' วัน · ลาไม่ได้เงิน ' + t.unpaidLeave + ' วัน</span><b></b></div>' +
+          '<div class="line"><span>หักมาสาย (' + t.lateMin + ' นาที)</span><b>-' + money(t.lateDeduct) + '</b></div>' +
+          '<details><summary>รายวัน</summary><table class="mt"><tbody>' + s.days.map(x => '<tr><td>' + thDate(x.date) + '</td><td>' + (x.leave ? esc(x.leave) : esc(x.inTime) + '–' + esc(x.outTime)) + '</td><td class="n">' + money(x.total) + '</td></tr>').join('') + '</tbody></table></details></div>';
+      } catch (e) {}
+    };
+  }
+}
+
+/* ---------- แดชบอร์ดภาพรวม ---------- */
+const ST = {P: ['มาตรงเวลา', '#2f7d53'], L: ['มาสาย', '#d8661f'], V: ['ลา', '#2a5fa8'], A: ['ขาด', '#b3261e'], H: ['วันหยุด', '#d9d4c7']};
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+async function drawDash(head) {
+  const v = $('view');
+  S.dm = S.dm || localDay().slice(0, 7);
+  v.innerHTML = head + '<div class="card"><div class="monthbar" style="margin:0"><button id="dp" aria-label="เดือนก่อน">‹</button><b>' + thMonth(S.dm) + '</b><button id="dn" aria-label="เดือนถัดไป">›</button></div></div><div id="db" class="card sub">กำลังโหลด...</div>';
+  const shift = n => { const [y, m] = S.dm.split('-').map(Number); const d = new Date(y, m - 1 + n, 1); S.dm = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); drawDash(head); };
+  $('dp').onclick = () => shift(-1);
+  $('dn').onclick = () => { if (S.dm < localDay().slice(0, 7)) shift(1); };
+  let D;
+  try { D = await act('dash', {month: S.dm}); } catch (e) { $('db').textContent = e.message; return; }
+  const W = D.weeks.reduce((a, w) => { ['slots', 'present', 'late', 'leave', 'absent'].forEach(k => a[k] += w[k]); return a; }, {slots: 0, present: 0, late: 0, leave: 0, absent: 0});
+  const tA = D.people.reduce((s, p) => s + p.tasksAll, 0), tD = D.people.reduce((s, p) => s + p.tasksDone, 0);
+  const P = D.pay;
+  const diff = P && P.prevTotal ? Math.round((P.total - P.prevTotal) / P.prevTotal * 100) : null;
+  const kpi = (l, val, color, note) => '<div class="kpi"><div class="l">' + l + '</div><div class="v"' + (color ? ' style="color:' + color + '"' : '') + '>' + val + '</div>' + (note ? '<div class="sub" style="font-size:14px">' + note + '</div>' : '') + '</div>';
+  const dRange = w => { const a = Number(w.from.slice(8)), b = Number(w.to.slice(8)); return (a === b ? a : a + '–' + b) + ' ' + TH_M[Number(w.from.slice(5, 7)) - 1]; };
+  const bar = (val, max, color) => '<div class="bar" style="height:14px"><i style="width:' + (max ? Math.max(2, val / max * 100) : 0) + '%;background:' + color + '"></i></div>';
+  const maxLate = Math.max(1, ...D.people.map(p => p.late));
+
+  let h = '<div class="kpis">' +
+    kpi('อัตรามาทำงาน', pct(W.present, W.slots) + '%', 'var(--g)', W.present + ' จาก ' + W.slots + ' วันทำงาน') +
+    kpi('มาสาย', W.late + ' ครั้ง', 'var(--o)') + kpi('ลา', W.leave + ' วัน', 'var(--b)') + kpi('ขาด', W.absent + ' วัน', 'var(--r)') +
+    kpi('งานเสร็จ', tA ? pct(tD, tA) + '%' : '—', null, tA ? tD + '/' + tA + ' งาน' : 'ยังไม่ได้ตั้งงาน') +
+    (P ? kpi('ค่าแรง' + (D.isCurrent ? 'ถึงวันนี้' : 'ทั้งเดือน'), money(P.total) + ' ฿', 'var(--g)', diff === null ? '' : (diff >= 0 ? '▲ ' : '▼ ') + Math.abs(diff) + '% จาก' + thMonth(P.prevMonth)) + kpi('ค่า OT', money(P.otPay) + ' ฿', 'var(--o)') : '') +
+    '</div>';
+
+  h += '<div class="card"><h2 style="font-size:22px">ปฏิทินการมาทำงาน</h2><div class="row" style="gap:14px;margin-bottom:10px">' +
+    Object.keys(ST).map(k => '<span style="flex:0 0 auto;font-size:15px"><i style="display:inline-block;width:14px;height:14px;border-radius:4px;background:' + ST[k][1] + ';vertical-align:-2px"></i> ' + ST[k][0] + '</span>').join('') + '</div>' +
+    '<div class="scroll"><table class="mt" style="width:auto;font-size:13px;border-collapse:separate;border-spacing:3px"><thead><tr><th style="min-width:110px"></th>' +
+    D.dates.map(d => '<th style="text-align:center;padding:2px;font-size:12px;' + (D.offDays.indexOf(['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'][new Date(d + 'T12:00:00Z').getUTCDay()]) >= 0 ? 'color:#aaa' : '') + '">' + Number(d.slice(8)) + '</th>').join('') + '</tr></thead><tbody>' +
+    D.matrix.map(r => '<tr><td style="border:0;padding:2px 6px;font-weight:600;font-size:15px">' + esc(r.name) + '</td>' + r.cells.map((c, i) => '<td title="' + esc(r.name) + ' ' + thDate(D.dates[i]) + ': ' + (c ? ST[c][0] : 'ยังไม่ถึงเวลา') + '" style="border:0;padding:0;width:24px;height:24px;border-radius:6px;background:' + (c ? ST[c][1] : '#f0ece2') + '"></td>').join('') + '</tr>').join('') +
+    '</tbody></table></div></div>';
+
+  h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px">';
+  h += '<div class="card"><h2 style="font-size:22px">รายสัปดาห์</h2>' + D.weeks.map(w => {
+    const seg = [['P', w.present - w.late], ['L', w.late], ['V', w.leave], ['A', w.absent]];
+    return '<div style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><b style="flex:0 0 auto">' + dRange(w) + '</b><span class="sub" style="flex:0 0 auto">มา ' + pct(w.present, w.slots) + '%</span></div><div style="display:flex;height:22px;border-radius:8px;overflow:hidden;background:var(--line)">' +
+      seg.map(([k, n]) => n ? '<i title="' + ST[k][0] + ' ' + n + '" style="width:' + pct(n, w.slots) + '%;background:' + ST[k][1] + '"></i>' : '').join('') + '</div></div>';
+  }).join('') + '</div>';
+
+  h += '<div class="card"><h2 style="font-size:22px">มาสาย / ขาด รายคน</h2>' + D.people.slice().sort((a, b) => b.late - a.late || b.absent - a.absent).map(p =>
+    '<div style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><b style="flex:0 0 auto">' + esc(p.name) + '</b><span class="sub" style="flex:0 0 auto">สาย ' + p.late + ' ครั้ง (' + p.lateMin + ' นาที) · ขาด ' + p.absent + ' · ลา ' + p.leave + '</span></div>' + bar(p.late, maxLate, 'var(--o)') + '</div>').join('') + '</div>';
+
+  h += '<div class="card"><h2 style="font-size:22px">งานที่ทำเสร็จ</h2>' + (tA ? D.people.filter(p => p.tasksAll).sort((a, b) => pct(b.tasksDone, b.tasksAll) - pct(a.tasksDone, a.tasksAll)).map(p =>
+    '<div style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><b style="flex:0 0 auto">' + esc(p.name) + '</b><span class="sub" style="flex:0 0 auto">' + pct(p.tasksDone, p.tasksAll) + '% (' + p.tasksDone + '/' + p.tasksAll + ')</span></div>' + bar(p.tasksDone, p.tasksAll, 'var(--g2)') + '</div>').join('') : '<div class="sub">ยังไม่ได้ตั้งงานประจำวัน ไปตั้งได้ที่แท็บ "งาน"</div>') + '</div>';
+
+  if (P) {
+    const maxOt = Math.max(1, ...P.byPerson.map(p => p.otPay));
+    h += '<div class="card"><h2 style="font-size:22px">ค่าแรงสะสมเดือนนี้</h2><div class="sub" id="projTxt"></div><svg id="cum" style="width:100%;height:220px;display:block"></svg></div>';
+    h += '<div class="card"><h2 style="font-size:22px">ค่า OT รายคน</h2>' + P.byPerson.filter(p => p.total).sort((a, b) => b.otPay - a.otPay).map(p =>
+      '<div style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><b style="flex:0 0 auto">' + esc(p.name) + '</b><span class="sub" style="flex:0 0 auto">' + money(p.otPay) + ' ฿ · ' + p.otHours + ' ชม. · รวม ' + money(p.total) + ' ฿</span></div>' + bar(p.otPay, maxOt, 'var(--o)') + '</div>').join('') + '</div>';
+    h += '<div class="card"><h2 style="font-size:22px">ต้องเคลียร์ก่อนจ่ายเงิน</h2>' +
+      (D.pendingLeaves ? '<div class="dayrow" style="grid-template-columns:auto 1fr"><span class="tag o">' + D.pendingLeaves + '</span><span>ใบลายังไม่ได้อนุมัติ</span></div>' : '') +
+      (P.missingOut.length ? P.missingOut.map(x => '<div class="dayrow" style="grid-template-columns:auto 1fr"><span class="tag r">ลืมกดออก</span><span>' + esc(x.name) + ' · ' + thDate(x.date) + ' (เข้า ' + esc(x.inTime) + ')</span></div>').join('') : '') +
+      (!D.pendingLeaves && !P.missingOut.length ? '<div class="sub">✓ ไม่มีรายการค้าง พร้อมจ่าย</div>' : '<div class="sub" style="font-size:14px;margin-top:8px">ลืมกดออก แก้ได้ที่แท็บ "แก้เวลา" (เจ้าของ/หัวหน้า)</div>') + '</div>';
+  }
+  h += '</div>';
+  if (P && D.siteCost && D.siteCost.length) {
+    const tot = D.siteCost.reduce((a, x) => a + x.total, 0);
+    h += '<div class="card scroll" style="margin-top:16px"><h2 style="font-size:22px">ต้นทุนแม่บ้านต่อโครงการ · ' + thMonth(D.month) + '</h2><table class="mt"><thead><tr><th>โครงการ</th><th class="n">ค่าแรง</th><th class="n">OT</th><th class="n">ของใช้</th><th class="n">รวม</th><th class="n">คน-วัน</th><th class="n">มีคนครบ</th><th class="n">วันขาดคน</th><th class="n">คะแนนตรวจ</th></tr></thead><tbody>' +
+      D.siteCost.map(s => '<tr><td><b>' + esc(s.name) + '</b><div class="sub" style="font-size:13px">' + esc(s.zone) + '</div></td><td class="n">' + money(s.labor) + '</td><td class="n">' + money(s.ot) + '</td><td class="n">' + money(s.supplies) + '</td><td class="n"><b>' + money(s.total) + '</b></td><td class="n">' + (s.manDays || 0) + '</td><td class="n" style="color:' + (s.fill == null ? 'inherit' : s.fill >= 95 ? 'var(--g)' : s.fill >= 85 ? 'var(--o)' : 'var(--r)') + '">' + (s.fill == null ? '—' : s.fill + '%') + '</td><td class="n" style="color:' + (s.gapDays ? 'var(--r)' : 'inherit') + '">' + (s.gapDays || 0) + '</td><td class="n">' + (s.score ? '⭐ ' + s.score : '—') + '</td></tr>').join('') +
+      '<tr><td><b>รวม</b></td><td></td><td></td><td></td><td class="n"><b>' + money(tot) + '</b></td><td colspan="4"></td></tr></tbody></table><div class="sub" style="font-size:14px">ค่าแรงคิดตามโครงการที่แต่ละคนทำงานจริงในวันนั้น (รวมคนที่ไปแทน) · ของใช้ = ใบเบิกที่ส่งแล้ว × ราคา · "มีคนครบ" = คนที่มาจริงเทียบกับที่ต้องมี</div></div>';
+  }
+  $('db').outerHTML = h;
+
+  if (P) {
+    const svg = $('cum'), vals = P.cumulative, N = D.daysInMonth;
+    const proj = D.isCurrent && vals.length ? vals[vals.length - 1] / vals.length * N : null;
+    if (proj) $('projTxt').textContent = 'ถ้าเป็นแบบนี้ไปจนสิ้นเดือน คาดว่าจะจ่ายประมาณ ' + money(Math.round(proj)) + ' บาท';
+    const draw = () => {
+      const w = svg.clientWidth, hh = 220, pl = 8, pr = 8, pt = 26, pb = 24;
+      const max = Math.max(1, proj || 0, ...vals);
+      const x = i => pl + (w - pl - pr) * (i / Math.max(1, N - 1)), y = val => pt + (hh - pt - pb) * (1 - val / max);
+      const path = vals.map((val, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(val).toFixed(1)).join('');
+      const last = vals.length - 1;
+      svg.innerHTML = '<line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="#e4dfd3"/>' +
+        (vals.length ? '<path d="' + path + 'L' + x(last) + ',' + y(0) + 'L' + x(0) + ',' + y(0) + 'Z" fill="#2f7d53" opacity=".12"/><path d="' + path + '" fill="none" stroke="#2f7d53" stroke-width="3"/>' : '') +
+        (proj && last >= 0 ? '<line x1="' + x(last) + '" y1="' + y(vals[last]) + '" x2="' + x(N - 1) + '" y2="' + y(proj) + '" stroke="#2f7d53" stroke-width="2" stroke-dasharray="6 6"/><text x="' + (x(N - 1) - 4) + '" y="' + (y(proj) - 6) + '" text-anchor="end" font-size="13" fill="#5f5d56">คาด ' + money(Math.round(proj)) + '</text>' : '') +
+        (last >= 0 ? '<circle cx="' + x(last) + '" cy="' + y(vals[last]) + '" r="5" fill="#2f7d53"/><text x="' + Math.min(x(last) + 8, w - 90) + '" y="' + (y(vals[last]) + 18) + '" font-size="14" font-weight="600" fill="#1b1b18">' + money(vals[last]) + ' ฿</text>' : '') +
+        '<text x="' + pl + '" y="' + (hh - 6) + '" font-size="12" fill="#5f5d56">1</text><text x="' + (w - pr) + '" y="' + (hh - 6) + '" text-anchor="end" font-size="12" fill="#5f5d56">' + N + '</text>';
+    };
+    const ro = new ResizeObserver(draw); ro.observe(svg);
+  }
+}
+
+/* ---------- จัดซื้อ: ใบเบิก / ใบจัดของ / สต๊อก / สินค้า ---------- */
+async function drawSupply(head) {
+  const v = $('view');
+  const sub = S.sub.supply || 'orders';
+  v.innerHTML = head + subNav('supply', [['orders', 'ใบเบิกที่ต้องส่ง'], ['pick', 'ใบจัดของ'], ['stock', 'สต๊อกคลัง'], ['prod', 'สินค้า'], ['cost', 'ค่าของใช้/โครงการ']]) + '<div id="sb" class="card sub">กำลังโหลด...</div>';
+  bindSub('supply');
+  let D; try { D = await act('supplyHome', {}); } catch (e) { return; }
+  const low = D.stock.filter(s => s.active && (s.low || (s.daysLeft != null && s.daysLeft <= 7)));
+  const kp = '<div class="kpis"><div class="kpi"><div class="l">ใบเบิกรอส่ง</div><div class="v" style="color:var(--o)">' + D.open.length + '</div></div><div class="kpi"><div class="l">รอบส่งถัดไป</div><div class="v" style="font-size:24px">' + (D.pickList[0] ? thDate(D.pickList[0].date) : '—') + '</div></div><div class="kpi"><div class="l">ของใกล้หมด</div><div class="v" style="color:' + (low.length ? 'var(--r)' : 'var(--g)') + '">' + low.length + '</div></div></div>';
+  const itemsTxt = o => o.items.map(i => '<div class="dayrow" style="grid-template-columns:auto 1fr auto;padding:6px 0"><b>' + esc(i.code) + '</b><span>' + esc(i.item) + '</span><b>' + i.qty + ' ' + esc(i.unit) + '</b></div>').join('');
+  let h = '';
+  if (sub === 'orders') {
+    h = kp + (D.open.length ? D.open.map(o => '<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div style="flex:1 1 260px"><b style="font-size:20px">' + esc(o.siteName) + '</b> <span class="tag b">ส่ง ' + thDate(o.date) + ' · ' + esc(o.round) + '</span><div class="sub" style="font-size:14px">' + esc(o.no) + ' · ' + esc(o.empName) + ' · ' + esc(o.at) + (o.note ? ' · หมายเหตุ: ' + esc(o.note) : '') + '</div></div>' +
+      '<div class="row" style="flex:0 0 auto"><button class="btn" data-ship="' + esc(o.no) + '">ส่งแล้ว</button><button class="btn del" data-cancel="' + esc(o.no) + '">ยกเลิก</button></div></div>' + itemsTxt(o) + '</div>').join('') : '<div class="card sub">ไม่มีใบเบิกรอส่ง</div>') +
+      '<details><summary>ส่งแล้ว / ล่าสุด (' + D.recent.length + ')</summary>' + D.recent.map(o => '<div class="card"><b>' + esc(o.siteName) + '</b> <span class="tag ' + (o.status === 'ได้รับแล้ว' ? '' : o.status === 'ยกเลิก' ? 'r' : 'b') + '">' + esc(o.status) + '</span><div class="sub" style="font-size:14px">' + esc(o.no) + ' · ส่ง ' + thDate(o.date) + (o.by ? ' · ' + esc(o.by) + ' ' + esc(o.shipped) : '') + '</div>' + itemsTxt(o) + '</div>').join('') + '</details>';
+  }
+  if (sub === 'pick') {
+    h = kp + (D.pickList.length ? D.pickList.map(p => '<div class="card"><h2 style="font-size:22px">ใบจัดของ ' + thDate(p.date) + ' · ' + esc(p.round) + '</h2><div class="sub">ส่ง ' + p.sites.length + ' โครงการ: ' + p.sites.map(esc).join(', ') + '</div>' +
+      '<table class="mt" style="margin-top:8px"><thead><tr><th>รหัส</th><th>สินค้า</th><th class="n">ต้องจัด</th><th class="n">คงคลัง</th></tr></thead><tbody>' + p.items.map(i => '<tr><td><b>' + esc(i.code) + '</b></td><td>' + esc(i.item) + '</td><td class="n"><b>' + i.qty + '</b> ' + esc(i.unit) + '</td><td class="n" style="color:' + (i.stock < i.qty ? 'var(--r)' : 'inherit') + '">' + i.stock + (i.stock < i.qty ? ' ⚠ ไม่พอ' : '') + '</td></tr>').join('') + '</tbody></table></div>').join('') : '<div class="card sub">ยังไม่มีของต้องจัด</div>');
+  }
+  if (sub === 'stock') {
+    h = kp + '<div class="card"><h2 style="font-size:22px">รับของเข้าคลัง / ปรับยอด</h2><div class="row"><div><label class="m" for="sc">สินค้า</label><select class="m" id="sc">' + D.stock.map(s => '<option value="' + esc(s.code) + '">' + esc(s.code) + ' · ' + esc(s.name) + '</option>').join('') + '</select></div><div><label class="m" for="sq2">จำนวน</label><input class="m" id="sq2" type="number" inputmode="numeric"></div><div><label class="m" for="st2">แบบ</label><select class="m" id="st2"><option>รับเข้า</option><option>ปรับยอด</option></select></div></div>' +
+      '<label class="m" for="sr2">อ้างอิง (เลขใบสั่งซื้อ / ร้าน)</label><input class="m" id="sr2"><div class="row" style="margin-top:10px"><button class="btn" id="ssv">บันทึก</button></div><div class="sub" style="font-size:14px;margin-top:6px">ปรับยอด: ใส่ติดลบได้ เช่น -2 กรณีของเสีย/นับแล้วไม่ตรง</div></div>' +
+      '<div class="card scroll"><table class="mt"><thead><tr><th>สินค้า</th><th class="n">คงคลัง</th><th class="n">รอส่ง</th><th class="n">ใช้ 30 วัน</th><th class="n">พอใช้อีก</th><th></th></tr></thead><tbody>' +
+      D.stock.slice().sort((a, b) => (b.low - a.low) || ((a.daysLeft == null ? 1e9 : a.daysLeft) - (b.daysLeft == null ? 1e9 : b.daysLeft))).map(s => '<tr><td><b>' + esc(s.code) + '</b> ' + esc(s.name) + '</td><td class="n"><b>' + s.stock + '</b> ' + esc(s.unit) + '</td><td class="n">' + (s.pending || '') + '</td><td class="n">' + s.used30 + '</td><td class="n">' + (s.daysLeft == null ? '—' : '≈ ' + s.daysLeft + ' วัน') + '</td><td>' + (s.low || (s.daysLeft != null && s.daysLeft <= 7) ? '<span class="tag r">ต้องสั่งเติม</span>' : '') + '</td></tr>').join('') + '</tbody></table></div>';
+  }
+  if (sub === 'prod') {
+    h = '<div class="card"><h2 style="font-size:22px" id="pT">เพิ่มสินค้า</h2><div class="row"><div><label class="m" for="pc">รหัส</label><input class="m" id="pc" placeholder="C012" style="text-transform:uppercase"></div><div><label class="m" for="pn">ชื่อ</label><input class="m" id="pn"></div><div><label class="m" for="pk">หมวด</label><input class="m" id="pk" list="pkl" placeholder="น้ำยา / อุปกรณ์"><datalist id="pkl">' + [...new Set(D.stock.map(s => s.cat))].map(c => '<option value="' + esc(c) + '">').join('') + '</datalist></div></div>' +
+      '<div class="row"><div><label class="m" for="pu">หน่วย</label><input class="m" id="pu" placeholder="ขวด / แพ็ค"></div><div><label class="m" for="pr">จุดสั่งเติม (เหลือเท่านี้ให้เตือน)</label><input class="m" id="pr" type="number"></div><div><label class="m" for="pp">ราคา/หน่วย</label><input class="m" id="pp" type="number"></div></div>' +
+      '<label class="m">รูปสินค้า</label><input type="file" id="pf" accept="image/*"><input type="hidden" id="pi"><div id="pv"></div>' +
+      '<div class="row" style="margin-top:12px"><button class="btn" id="psv">บันทึก</button><button class="btn sec" id="pcl">ล้าง</button></div></div>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px">' + D.stock.map(s => '<div class="card" style="margin:0;padding:12px">' + imgTag(s.img, 120) + '<b>' + esc(s.code) + '</b> ' + esc(s.name) + '<div class="sub" style="font-size:14px">' + esc(s.cat) + ' · ' + esc(s.unit) + ' · ' + money(s.price) + ' ฿</div><button class="btn sec" style="margin-top:6px" data-ep="' + esc(s.code) + '">แก้</button></div>').join('') + '</div>';
+  }
+  if (sub === 'cost') {
+    const tot = D.cost.reduce((a, x) => a + x.total, 0), mx = Math.max(1, ...D.cost.map(x => x.total));
+    h = '<div class="kpis"><div class="kpi"><div class="l">ค่าของใช้ ' + thMonth(D.month) + '</div><div class="v">' + money(tot) + ' ฿</div></div></div><div class="card">' +
+      (D.cost.length ? D.cost.map(x => '<div style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><b style="flex:0 0 auto">' + esc(x.site) + '</b><span style="flex:0 0 auto">' + money(x.total) + ' ฿</span></div><div class="bar" style="height:14px"><i style="width:' + (x.total / mx * 100) + '%"></i></div></div>').join('') : '<div class="sub">เดือนนี้ยังไม่มีของที่ส่งแล้ว</div>') +
+      '<div class="sub" style="font-size:14px">คิดจากใบเบิกที่ส่งแล้ว × ราคาต่อหน่วยในหน้าสินค้า</div></div>';
+  }
+  $('sb').outerHTML = h;
+  v.querySelectorAll('[data-ship]').forEach(b => b.onclick = () => act('shipOrder', {no: b.dataset.ship}, 'บันทึกว่าส่งแล้ว ตัดสต๊อกให้แล้ว').then(() => drawSupply(head)));
+  v.querySelectorAll('[data-cancel]').forEach(b => b.onclick = () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'ยืนยันยกเลิก'; return; } act('shipOrder', {no: b.dataset.cancel, status: 'ยกเลิก'}, 'ยกเลิกแล้ว').then(() => drawSupply(head)); });
+  if ($('ssv')) $('ssv').onclick = () => act('stockIn', {code: $('sc').value, qty: $('sq2').value, type: $('st2').value, ref: $('sr2').value}, 'บันทึกคลังแล้ว').then(() => drawSupply(head));
+  if ($('psv')) {
+    let photo = '';
+    $('pf').onchange = async () => { try { photo = await resizePhoto($('pf').files[0], 800); $('pv').innerHTML = imgTag(photo, 120); } catch (e) { say(e.message); } };
+    const fill = s => { $('pT').textContent = s ? 'แก้ ' + s.code : 'เพิ่มสินค้า'; $('pc').value = s ? s.code : ''; $('pc').readOnly = !!s; $('pn').value = s ? s.name : ''; $('pk').value = s ? s.cat : ''; $('pu').value = s ? s.unit : ''; $('pr').value = s ? s.reorder : ''; $('pp').value = s ? s.price : ''; $('pi').value = s ? s.imgRaw : ''; $('pv').innerHTML = s ? imgTag(s.img, 120) : ''; photo = ''; };
+    $('pcl').onclick = () => fill(null);
+    v.querySelectorAll('[data-ep]').forEach(b => b.onclick = () => { fill(D.stock.find(s => s.code === b.dataset.ep)); window.scrollTo(0, 0); });
+    $('psv').onclick = () => act('saveProduct', {code: $('pc').value, name: $('pn').value.trim(), cat: $('pk').value.trim(), unit: $('pu').value.trim(), reorder: $('pr').value, price: $('pp').value, img: $('pi').value, photo: photo}, 'บันทึกสินค้าแล้ว').then(() => drawSupply(head));
+  }
+}
+
+/* ---------- ข่าว & รางวัล ---------- */
+async function drawPerks(head) {
+  const v = $('view');
+  const sub = S.sub.perks || 'news';
+  v.innerHTML = head + subNav('perks', [['news', 'ข่าว / แบนเนอร์'], ['camp', 'จับฉลาก'], ['rew', 'แลกแต้ม / ส่วนลด'], ['give', 'ชม / ให้แต้ม'], ['manual', 'คู่มือ']]) + '<div id="pb2" class="card sub">กำลังโหลด...</div>';
+  bindSub('perks');
+  let D; try { D = await act('perksAdmin', {}); } catch (e) { return; }
+  const target = '<label class="m" for="nt">ใครเห็น</label><select class="m" id="nt"><option value="ทั้งหมด">ทุกคน</option>' + D.zones.map(z => '<option value="โซน:' + esc(z) + '">โซน ' + esc(z) + '</option>').join('') + D.sites.map(s => '<option value="จุด:' + esc(s.id) + '">' + esc(s.name) + '</option>').join('') + '</select>';
+  let h = '', photo = '';
+  if (sub === 'news') {
+    h = '<div class="card"><h2 style="font-size:22px">ลงข่าว / แบนเนอร์</h2><input type="hidden" id="nid"><label class="m" for="nh">หัวข้อ (ขึ้นบนแบนเนอร์)</label><input class="m" id="nh" placeholder="เช่น เดือนนี้จ่ายเงินวันที่ 30">' +
+      '<label class="m" for="nb">รายละเอียด</label><textarea class="m" id="nb" rows="3"></textarea><label class="m">รูปแบนเนอร์ (แนวนอน)</label><input type="file" id="nf" accept="image/*"><div id="nv"></div>' +
+      '<div class="row"><div><label class="m" for="nfr">เริ่มโชว์</label><input class="m" type="date" id="nfr" value="' + localDay() + '"></div><div><label class="m" for="nto">ถึง</label><input class="m" type="date" id="nto"></div><div>' + target + '</div></div>' +
+      '<label class="m" for="nl">ลิงก์ (ถ้ามี)</label><input class="m" id="nl" placeholder="https://">' +
+      '<label style="display:block;margin-top:10px"><input type="checkbox" id="nm"> ต้องกด "อ่านแล้ว" (เช็กได้ว่าใครยังไม่อ่าน)</label>' +
+      '<div class="row" style="margin-top:12px"><button class="btn" id="nsv">บันทึก</button></div></div>' +
+      D.news.map(n => '<div class="card"><div class="row" style="align-items:flex-start"><div style="flex:0 0 160px">' + imgTag(n.img, 90) + '</div><div style="flex:1 1 240px"><b style="font-size:19px">' + esc(n.title) + '</b> ' + (n.live ? '<span class="tag">กำลังโชว์</span>' : '<span class="tag m">ไม่โชว์</span>') +
+        '<div class="sub" style="font-size:14px">' + (n.from ? thDate(n.from) : '') + (n.to ? ' – ' + thDate(n.to) : '') + ' · ' + esc(n.target) + '</div>' +
+        (n.mustRead ? '<div style="margin-top:4px"><span class="tag ' + (n.notRead.length ? 'o' : '') + '">อ่านแล้ว ' + n.readCount + '/' + n.audience + '</span>' + (n.notRead.length ? ' <span class="sub" style="font-size:14px">ยังไม่อ่าน: ' + n.notRead.map(esc).join(', ') + '</span>' : '') + '</div>' : '') + '</div>' +
+        '<div class="row" style="flex:0 0 auto"><button class="btn sec" data-en="' + esc(n.id) + '">แก้</button><button class="btn del" data-dn="' + esc(n.id) + '">ลบ</button></div></div></div>').join('');
+  }
+  if (sub === 'camp') {
+    h = '<div class="card"><h2 style="font-size:22px">สร้างกิจกรรมจับฉลาก</h2><div class="row"><div><label class="m" for="cn">ชื่อกิจกรรม</label><input class="m" id="cn" placeholder="ขยันประจำเดือน ม.ค."></div><div><label class="m" for="cp">รางวัล</label><input class="m" id="cp" placeholder="บัตร Starbucks 300 บาท"></div><div><label class="m" for="cc">จำนวนรางวัล</label><input class="m" id="cc" type="number" value="5"></div></div>' +
+      '<div class="row"><div><label class="m" for="cd">ใครมีสิทธิ์</label><select class="m" id="cd"><option>ทุกคน</option><option>ไม่สาย</option><option>ไม่ขาด</option><option>ไม่สายไม่ขาด</option><option value="แต้ม">แต้มถึงเกณฑ์</option></select></div><div><label class="m" for="cpt">แต้มขั้นต่ำ (ถ้าเลือกแต้ม)</label><input class="m" id="cpt" type="number" value="20"></div></div>' +
+      '<div class="row"><div><label class="m" for="cf">นับสิทธิ์ตั้งแต่</label><input class="m" type="date" id="cf" value="' + localDay().slice(0, 8) + '01"></div><div><label class="m" for="ct">ถึง</label><input class="m" type="date" id="ct"></div><div><label class="m" for="cw">วันจับรางวัล</label><input class="m" type="date" id="cw"></div></div>' +
+      '<label class="m" for="cb">รายละเอียด</label><input class="m" id="cb"><label class="m">รูป</label><input type="file" id="nf" accept="image/*"><div id="nv"></div>' +
+      '<div class="row" style="margin-top:12px"><button class="btn" id="csv">สร้างกิจกรรม</button></div><div class="sub" style="font-size:14px;margin-top:8px">กิจกรรมจะขึ้นเป็นแบนเนอร์ในแอปป้าๆ ให้กด "ร่วมลุ้น" ระบบเช็กสิทธิ์ให้ตอนจับ และสุ่มแบบเท่ากันทุกคน</div></div>' +
+      D.camps.map(c => '<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div style="flex:1 1 260px"><b style="font-size:20px">' + esc(c.name) + '</b> <span class="tag ' + (c.status === 'เปิด' ? 'o' : '') + '">' + esc(c.status) + '</span><div>🎁 ' + esc(c.prize) + ' × ' + c.count + ' · ' + esc(c.cond) + ' · จับ ' + thDate(c.drawAt) + '</div>' +
+        '<div class="sub" style="font-size:14px">ร่วมลุ้น ' + c.joined.length + ' คน' + (c.joined.length ? ': ' + c.joined.map(esc).join(', ') : '') + '</div>' + (c.winners ? '<div style="margin-top:6px"><span class="tag">ผู้โชคดี: ' + esc(c.winners) + '</span></div>' : '') + '</div>' +
+        (c.status === 'เปิด' ? '<button class="btn o" data-draw="' + esc(c.id) + '">🎲 จับรางวัล</button>' : '') + '</div></div>').join('');
+  }
+  if (sub === 'rew') {
+    h = '<div class="card"><h2 style="font-size:22px">ของรางวัลแลกแต้ม</h2><input type="hidden" id="rid"><div class="row"><div><label class="m" for="rn">ชื่อ</label><input class="m" id="rn" placeholder="ร่มกันฝน / ส่วนลดร้านค้า 10%"></div><div><label class="m" for="rc">ใช้กี่แต้ม</label><input class="m" id="rc" type="number" value="30"></div><div><label class="m" for="rl">จำนวนที่มี</label><input class="m" id="rl" type="number" value="5"></div></div>' +
+      '<label class="m" for="rs2">รายละเอียดสิทธิ์ (เห็นหลังแลก เช่น โค้ดส่วนลด / วิธีใช้)</label><input class="m" id="rs2" placeholder="เช่น โค้ด PRI10 ใช้ได้ถึง 31 ม.ค.">' +
+      '<label class="m">รูป</label><input type="file" id="nf" accept="image/*"><div id="nv"></div><div class="row" style="margin-top:12px"><button class="btn" id="rsv">บันทึก</button></div></div>' +
+      (D.pending.length ? '<div class="card"><h2 style="font-size:22px">รอส่งของให้ (' + D.pending.length + ')</h2>' + D.pending.map(x => '<div class="dayrow" style="grid-template-columns:1fr auto"><span><b>' + esc(x.name) + '</b> แลก ' + esc(x.detail) + '<br><span class="sub" style="font-size:14px">' + esc(x.at) + '</span></span><button class="btn" data-ho="' + x.row + '">ให้ของแล้ว</button></div>').join('') + '</div>' : '') +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px">' + D.rewards.map(r => '<div class="card" style="margin:0;padding:12px">' + imgTag(r.img, 110) + '<b>' + esc(r.name) + '</b><div class="sub">' + r.cost + ' แต้ม · เหลือ ' + r.left + (r.active ? '' : ' · ปิด') + '</div><button class="btn sec" data-er="' + esc(r.id) + '">แก้</button></div>').join('') + '</div>' +
+      '<div class="card"><h2 style="font-size:22px">แต้มของทุกคน</h2>' + D.people.map((p, i) => '<div class="dayrow" style="grid-template-columns:auto 1fr auto"><span class="tag ' + (i < 3 ? 'o' : 'm') + '">' + (i + 1) + '</span><span>' + esc(p.name) + '</span><b>' + p.points + '</b></div>').join('') + '</div>';
+  }
+  if (sub === 'give') {
+    h = '<div class="card"><h2 style="font-size:22px">ชม / ให้แต้มพิเศษ</h2><div class="sub">คำชมจะขึ้นในหน้าแรกของแอปคนนั้น ช่วยให้กำลังใจได้ดีมาก</div>' +
+      '<div class="row"><div><label class="m" for="gp">ให้ใคร</label><select class="m" id="gp">' + D.people.map(p => '<option value="' + esc(p.id) + '">' + esc(p.name) + ' (' + p.points + ' แต้ม)</option>').join('') + '</select></div><div><label class="m" for="gn">แต้ม (ใส่ 0 ได้)</label><input class="m" id="gn" type="number" value="5"></div></div>' +
+      '<label class="m" for="gm">คำชม</label><input class="m" id="gm" placeholder="เช่น ห้องน้ำสะอาดมาก ลูกบ้านชม">' +
+      '<div class="quick">' + ['ทำงานเรียบร้อยมาก', 'ลูกบ้านชม', 'มาช่วยแทนเพื่อน ขอบคุณนะ', 'ไม่สายทั้งเดือน เก่งมาก'].map(t => '<button data-gq>' + t + '</button>').join('') + '</div>' +
+      '<div class="row" style="margin-top:12px"><button class="btn" id="gsv">ส่งคำชม</button></div></div>';
+  }
+  if (sub === 'manual') {
+    let M2 = []; try { M2 = D.manuals || []; } catch (e) {}
+    h = '<div class="card"><h2 style="font-size:22px">คู่มือการทำงาน (เป็นรูป + ขั้นตอนสั้นๆ)</h2><input type="hidden" id="mid"><div class="row"><div><label class="m" for="mt">หัวข้อ</label><input class="m" id="mt" placeholder="วิธีใช้น้ำยาถูพื้น C01"></div><div><label class="m" for="mc">หมวด</label><input class="m" id="mc" placeholder="น้ำยา / อุปกรณ์ / มารยาท"></div></div>' +
+      '<label class="m" for="msx">ขั้นตอน (1 บรรทัด = 1 ขั้น)</label><textarea class="m" id="msx" rows="5" placeholder="ผสมน้ำยา 1 ฝา ต่อน้ำ 1 ถัง&#10;ถูจากด้านในออกมาด้านนอก&#10;ปล่อยให้แห้ง 10 นาที"></textarea>' +
+      '<label class="m" for="mvd">ลิงก์วิดีโอ (ถ้ามี)</label><input class="m" id="mvd" placeholder="https://youtube.com/..."><label class="m">รูป</label><input type="file" id="nf" accept="image/*"><div id="nv"></div>' +
+      '<div class="row" style="margin-top:12px"><button class="btn" id="msv">บันทึก</button></div></div><div id="mlist" class="card sub">กำลังโหลด...</div>';
+  }
+  $('pb2').outerHTML = h;
+  if ($('msv')) {
+    const ML = await act('manualsAdmin', {}).catch(() => []);
+    $('mlist').outerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">' + ML.map(m => '<div class="card" style="margin:0;padding:12px">' + imgTag(m.img, 110) + '<b>' + esc(m.title) + '</b><div class="sub" style="font-size:14px">' + esc(m.cat) + ' · ' + m.steps.length + ' ขั้น</div><div class="row" style="margin-top:6px"><button class="btn sec" data-em="' + esc(m.id) + '">แก้</button><button class="btn del" data-dm="' + esc(m.id) + '">ลบ</button></div></div>').join('') + '</div>';
+    $('msv').onclick = () => act('saveManual', {id: $('mid').value, title: $('mt').value.trim(), cat: $('mc').value.trim(), steps: $('msx').value, video: $('mvd').value.trim(), photo: photo, img: (ML.find(m => m.id === $('mid').value) || {}).imgRaw || ''}, 'บันทึกคู่มือแล้ว').then(() => drawPerks(head));
+    v.querySelectorAll('[data-em]').forEach(b => b.onclick = () => { const m = ML.find(x => x.id === b.dataset.em); $('mid').value = m.id; $('mt').value = m.title; $('mc').value = m.cat; $('msx').value = m.steps.join('\n'); $('mvd').value = m.video; $('nv').innerHTML = imgTag(m.img, 110); window.scrollTo(0, 0); });
+    v.querySelectorAll('[data-dm]').forEach(b => b.onclick = () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'ยืนยันลบ'; return; } act('deleteManual', {id: b.dataset.dm}, 'ลบแล้ว').then(() => drawPerks(head)); });
+  }
+  if ($('nf')) $('nf').onchange = async () => { try { photo = await resizePhoto($('nf').files[0], 1200); $('nv').innerHTML = imgTag(photo, 120); } catch (e) { say(e.message); } };
+  if ($('nsv')) {
+    $('nsv').onclick = () => act('saveNews', {id: $('nid').value, title: $('nh').value.trim(), body: $('nb').value, from: $('nfr').value, to: $('nto').value, target: $('nt').value, link: $('nl').value.trim(), mustRead: $('nm').checked, photo: photo, img: (D.news.find(n => n.id === $('nid').value) || {}).imgRaw || ''}, 'บันทึกข่าวแล้ว').then(() => drawPerks(head));
+    v.querySelectorAll('[data-en]').forEach(b => b.onclick = () => { const n = D.news.find(x => x.id === b.dataset.en); $('nid').value = n.id; $('nh').value = n.title; $('nb').value = n.body; $('nfr').value = n.from; $('nto').value = n.to; $('nt').value = n.target; $('nl').value = n.link; $('nm').checked = n.mustRead; $('nv').innerHTML = imgTag(n.img, 120); window.scrollTo(0, 0); });
+    v.querySelectorAll('[data-dn]').forEach(b => b.onclick = () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'ยืนยันลบ'; return; } act('deleteNews', {id: b.dataset.dn}, 'ลบแล้ว').then(() => drawPerks(head)); });
+  }
+  if ($('csv')) {
+    $('csv').onclick = () => act('saveCampaign', {name: $('cn').value.trim(), prize: $('cp').value.trim(), count: $('cc').value, cond: $('cd').value === 'แต้ม' ? 'แต้มขั้นต่ำ ' + $('cpt').value : $('cd').value, from: $('cf').value, to: $('ct').value, drawAt: $('cw').value, body: $('cb').value, photo: photo}, 'สร้างกิจกรรมแล้ว ขึ้นแบนเนอร์ให้แล้ว').then(() => drawPerks(head));
+    v.querySelectorAll('[data-draw]').forEach(b => b.onclick = () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'ยืนยันจับ (ย้อนไม่ได้)'; return; } act('drawCampaign', {id: b.dataset.draw}).then(r => { say('🎉 ผู้โชคดี: ' + r.winners.join(', ') + ' (มีสิทธิ์ ' + r.pool + ' จาก ' + r.joined + ' คน)', true); drawPerks(head); }); });
+  }
+  if ($('rsv')) {
+    $('rsv').onclick = () => act('saveReward', {id: $('rid').value, name: $('rn').value.trim(), cost: $('rc').value, left: $('rl').value, secret: $('rs2').value, photo: photo, img: (D.rewards.find(r => r.id === $('rid').value) || {}).imgRaw || ''}, 'บันทึกของรางวัลแล้ว').then(() => drawPerks(head));
+    v.querySelectorAll('[data-er]').forEach(b => b.onclick = () => { const r = D.rewards.find(x => x.id === b.dataset.er); $('rid').value = r.id; $('rn').value = r.name; $('rc').value = r.cost; $('rl').value = r.left; $('rs2').value = r.secret || ''; $('nv').innerHTML = imgTag(r.img, 120); window.scrollTo(0, 0); });
+    v.querySelectorAll('[data-ho]').forEach(b => b.onclick = () => act('handOver', {row: b.dataset.ho}, 'บันทึกว่าให้ของแล้ว').then(() => drawPerks(head)));
+  }
+  if ($('gsv')) {
+    v.querySelectorAll('[data-gq]').forEach(b => b.onclick = () => { $('gm').value = b.textContent; });
+    $('gsv').onclick = () => act('givePoints', {id: $('gp').value, pts: $('gn').value, msg: $('gm').value}, 'ส่งคำชมแล้ว').then(() => drawPerks(head));
+  }
+}
+
+/* ---------- ตรวจงาน / คะแนนความสะอาด ---------- */
+async function drawInspect(head) {
+  const v = $('view');
+  v.innerHTML = head + '<div class="card sub">กำลังโหลด...</div>';
+  let D; try { D = await act('inspectHome', {}); } catch (e) { return; }
+  const site = D.sites.find(s => s.id === S.insSite) || D.sites[0];
+  if (!site) { v.innerHTML = head + '<div class="card sub">ยังไม่มีโครงการ เพิ่มได้ที่ ตั้งค่า > จุดทำงาน</div>'; return; }
+  S.insSite = site.id;
+  const sc = {}, notes = {}, photos = {};
+  const stars = (i, n) => '<div class="row" style="gap:6px;flex-wrap:nowrap">' + [1, 2, 3, 4, 5].map(k => '<button class="chip" data-i="' + i + '" data-k="' + k + '" style="min-height:48px;padding:0;flex:1 1 0;font-size:22px' + (n >= k ? ';background:#ffd968' : '') + '">★</button>').join('') + '</div>';
+  v.innerHTML = head + '<div class="sub2">' + D.sites.map(s => '<button data-site="' + esc(s.id) + '" class="' + (s.id === site.id ? 'on' : '') + '">' + esc(s.name) + (s.score ? ' ⭐' + s.score : '') + '</button>').join('') + '</div>' +
+    '<div class="card"><h2>ตรวจงาน ' + esc(site.name) + '</h2><div class="sub">แตะดาวให้คะแนนแต่ละหัวข้อ (5 = ดีมาก) ถ่ายรูปจุดที่ต้องแก้ได้</div>' +
+    site.items.map((it, i) => '<div style="border-top:1px solid var(--line);padding:12px 0"><b style="font-size:18px">' + esc(it) + '</b><div id="st_' + i + '">' + stars(i, 0) + '</div>' +
+      '<div class="row" style="margin-top:6px"><input class="m" id="in_' + i + '" placeholder="หมายเหตุ (ถ้ามี)"><label class="btn sec" for="ip_' + i + '" style="flex:0 0 auto;display:grid;place-items:center">📷 รูป</label><input type="file" id="ip_' + i + '" accept="image/*" capture="environment" class="hide"></div><div id="iv_' + i + '"></div></div>').join('') +
+    '<label class="m" for="inote">สรุป / สิ่งที่ต้องแก้</label><input class="m" id="inote"><div class="row" style="margin-top:12px"><button class="btn" id="isv">บันทึกใบตรวจ</button></div></div>' +
+    '<div class="card"><h2 style="font-size:22px">คะแนนเฉลี่ย ' + thMonth(D.month) + '</h2>' + D.sites.map(s => '<div class="dayrow" style="grid-template-columns:1fr auto"><span>' + esc(s.name) + ' <span class="sub">' + esc(s.zone) + '</span></span><b style="color:' + (s.score == null ? 'var(--mut)' : s.score >= 4 ? 'var(--g)' : s.score >= 3 ? 'var(--o)' : 'var(--r)') + '">' + (s.score == null ? 'ยังไม่ตรวจ' : '⭐ ' + s.score + ' / 5') + '</b></div>').join('') + '</div>' +
+    '<details class="card"><summary>ใบตรวจล่าสุด (' + D.recent.length + ')</summary>' + D.recent.map(g => '<div class="dayrow" style="grid-template-columns:1fr auto;align-items:start"><span><b>' + esc(g.siteName) + '</b> · ' + thDate(g.date) + ' · ' + esc(g.by) + '<br><span class="sub" style="font-size:14px">' + g.items.filter(i => i.score && i.score <= 3).map(i => esc(i.item) + ' ' + i.score + '★' + (i.note ? ' (' + esc(i.note) + ')' : '')).join(' · ') + '</span></span><b>⭐ ' + g.avg + '</b></div>').join('') + '</details>' +
+    '<details class="card"><summary>แก้หัวข้อตรวจ</summary><div class="sub" style="font-size:14px">1 บรรทัด = 1 หัวข้อ · ถ้าใช้เฉพาะบางโครงการ ต่อท้ายด้วย [จุด:P1]</div><textarea class="m" id="iitems" rows="8">' + esc(D.items) + '</textarea><div class="row" style="margin-top:10px"><button class="btn sec" id="iisv">บันทึกหัวข้อ</button></div></details>';
+  v.querySelectorAll('[data-site]').forEach(b => b.onclick = () => { S.insSite = b.dataset.site; drawInspect(head); });
+  const bindStars = () => v.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const i = b.dataset.i; sc[i] = Number(b.dataset.k); $('st_' + i).innerHTML = stars(i, sc[i]); bindStars(); });
+  bindStars();
+  site.items.forEach((it, i) => $('ip_' + i).onchange = async () => { try { photos[i] = await resizePhoto($('ip_' + i).files[0], 900); $('iv_' + i).innerHTML = imgTag(photos[i], 110); } catch (e) { say(e.message); } });
+  $('isv').onclick = () => act('saveInspection', {site: site.id, note: $('inote').value, items: site.items.map((it, i) => ({name: it, score: sc[i] || 0, note: $('in_' + i).value, photo: photos[i] || ''}))}).then(r => { say('บันทึกใบตรวจแล้ว · คะแนนเฉลี่ย ' + r.avg + '/5', true); drawInspect(head); });
+  $('iisv').onclick = () => act('saveInspectItems', {text: $('iitems').value}, 'บันทึกหัวข้อแล้ว').then(() => drawInspect(head));
+}
+
+/* ---------- รายงานรูปงานรายวัน ---------- */
+async function drawPhotoReport(h, v) {
+  S.prd = S.prd || localDay();
+  v.innerHTML = h + '<div class="card"><div class="row"><div><label class="m" for="prd">วันที่</label><input class="m" type="date" id="prd" value="' + S.prd + '" max="' + localDay() + '"></div></div></div><div id="prb" class="card sub">กำลังโหลด...</div>';
+  bindSub('tasks');
+  $('prd').onchange = () => { S.prd = $('prd').value; drawPhotoReport(h, v); };
+  let R; try { R = await act('photoReport', {date: S.prd}); } catch (e) { return; }
+  $('prb').outerHTML = R.people.length ? R.people.map(p => '<div class="card"><div class="row" style="justify-content:space-between"><b style="font-size:20px;flex:0 0 auto">' + esc(p.name) + '</b><span class="tag ' + (p.done >= p.total ? '' : 'o') + '" style="flex:0 0 auto">ทำแล้ว ' + p.done + '/' + p.total + '</span></div>' +
+    p.items.map(t => '<div style="border-top:1px solid var(--line);padding:10px 0"><div><span class="tag ' + (t.done ? '' : 'm') + '">' + (t.done ? '✓ ' + esc(t.time) : 'ยังไม่ทำ') + '</span> ' + esc(t.task) + (t.needPhoto && t.done && !t.after ? ' <span class="tag r">ไม่มีรูป</span>' : '') + '</div>' +
+      (t.before || t.after ? '<div class="row" style="margin-top:8px;gap:8px">' + [['ก่อน', t.before], ['หลัง', t.after]].filter(x => x[1]).map(x => '<div style="flex:0 1 200px"><div class="sub" style="font-size:13px">' + x[0] + '</div><div data-th="' + esc(x[1]) + '" style="height:130px;border-radius:12px;background:var(--line);display:grid;place-items:center;font-size:13px;color:var(--mut)">กำลังโหลดรูป...</div></div>').join('') + '</div>' : '') + '</div>').join('') + '</div>').join('') : '<div class="card sub">วันนี้ไม่มีงานที่กำหนด</div>';
+  for (const el of v.querySelectorAll('[data-th]')) {
+    try { const src = await act('thumb', {id: el.dataset.th}); el.outerHTML = '<img src="' + src + '" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:12px">'; } catch (e) { el.textContent = 'เปิดรูปไม่ได้'; }
+  }
+}
+
+/* ---------- ความสุขทีม (เจ้าของเท่านั้น) ---------- */
+async function drawMood(head) {
+  const v = $('view');
+  v.innerHTML = head + '<div class="card sub">กำลังโหลด...</div>';
+  let D; try { D = await act('moodAdmin', {}); } catch (e) { return; }
+  const W = {4: ['☀️', 'var(--g2)'], 3: ['⛅', '#9bb8a5'], 2: ['🌧️', 'var(--o)'], 1: ['⛈️', 'var(--r)']};
+  const col = s => s == null ? 'var(--mut)' : s >= 3.5 ? 'var(--g)' : s >= 2.5 ? 'var(--o)' : 'var(--r)';
+  const team = D.byCat.find(c => c.cat === 'อารมณ์');
+  const risk = D.people.filter(p => p.risk);
+  v.innerHTML = head + '<div class="card sub" style="font-size:15px">ข้อมูลนี้เห็นเฉพาะเจ้าของ ใช้เพื่อดูแลทีม ไม่ใช้ตัดสินใครนะ · ป้าๆ ตอบผ่านเกม "ต้นไม้ใจ" วันละ 2 ข้อ</div>' +
+    '<div class="kpis"><div class="kpi"><div class="l">ตอบวันนี้</div><div class="v">' + D.answeredToday + ' / ' + D.total + '</div></div><div class="kpi"><div class="l">ใจทีม 30 วัน (เต็ม 4)</div><div class="v" style="color:' + col(team && team.avg) + '">' + (team && team.avg != null ? team.avg : '—') + '</div></div><div class="kpi"><div class="l">ควรชวนคุย</div><div class="v" style="color:' + (risk.length ? 'var(--r)' : 'var(--g)') + '">' + risk.length + '</div></div></div>' +
+    (risk.length ? '<div class="card" style="border-left:6px solid var(--r)"><h2 style="font-size:22px">💛 ควรชวนคุย</h2>' + risk.map(p => '<div class="dayrow" style="grid-template-columns:1fr"><span><b>' + esc(p.name) + '</b> <span class="sub">' + esc(p.site) + '</span><br><span class="sub" style="font-size:15px">ใจ 7 วัน: ' + (p.avg7 == null ? '—' : p.avg7) + (p.latest['อยากอยู่ต่อ'] ? ' · อยากอยู่ต่อ: ' + esc(p.latest['อยากอยู่ต่อ']) : '') + (p.latest['ภาระงาน'] ? ' · งาน: ' + esc(p.latest['ภาระงาน']) : '') + '</span></span></div>').join('') + '<div class="sub" style="font-size:14px">แนะนำ: ถามไถ่แบบสบายๆ ไม่ต้องบอกว่าเห็นจากแอป</div></div>' : '') +
+    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px"><div class="card"><h2 style="font-size:22px">แต่ละเรื่อง (30 วัน)</h2>' + D.byCat.filter(c => c.n).map(c => '<div style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><span style="flex:0 0 auto">' + esc(c.cat) + '</span><b style="flex:0 0 auto;color:' + col(c.avg) + '">' + c.avg + '</b></div><div class="bar" style="height:12px"><i style="width:' + (c.avg / 4 * 100) + '%;background:' + col(c.avg) + '"></i></div></div>').join('') + '</div>' +
+    '<div class="card"><h2 style="font-size:22px">แต่ละโครงการ</h2>' + (D.bySite.length ? D.bySite.map(s => '<div class="dayrow" style="grid-template-columns:1fr auto"><span>' + esc(s.name) + '</span><b style="color:' + col(s.avg) + '">' + s.avg + '</b></div>').join('') : '<div class="sub">ยังไม่มีข้อมูล</div>') + '</div></div>' +
+    '<div class="card"><h2 style="font-size:22px">รายคน (10 ครั้งล่าสุด)</h2>' + D.people.map(p => '<div class="dayrow" style="grid-template-columns:minmax(110px,auto) 1fr auto;align-items:center"><span><b>' + esc(p.name) + '</b>' + (p.risk ? ' <span class="tag r">ดูแล</span>' : '') + '</span><span style="font-size:20px;letter-spacing:2px">' + (p.recent.length ? p.recent.map(r => '<span title="' + esc(r.date) + '">' + W[r.s][0] + '</span>').join('') : '<span class="sub" style="font-size:14px">ยังไม่เคยตอบ</span>') + '</span><span class="sub" style="font-size:14px;text-align:right">' + (p.avg7 != null ? '7 วัน ' + p.avg7 + (p.prev7 != null ? (p.avg7 > p.prev7 ? ' ↑' : p.avg7 < p.prev7 ? ' ↓' : ' →') : '') : '') + '</span></div>' +
+      (p.notes.length ? '<div class="sub" style="font-size:15px;padding:0 0 8px 8px;border-bottom:1px solid var(--line)">💬 ' + p.notes.map(n => '"' + esc(n.text) + '" (' + thDate(n.date) + ')').join(' · ') + '</div>' : '')).join('') + '</div>';
+}
+
+/* ---------- หน้างาน: โครงการ / โซน ---------- */
+async function drawBoard(head) {
+  const v = $('view');
+  S.bd = S.bd || localDay();
+  v.innerHTML = head + '<div class="card sub">กำลังโหลด...</div>';
+  let B;
+  try { B = await act('siteBoard', {date: S.bd}); } catch (e) { return; }
+  const sw = (B.brand && B.brand.siteWord) || 'โครงการ';
+  const zones = B.zones;
+  const zone = S.zone && zones.indexOf(S.zone) >= 0 ? S.zone : '';
+  const list = B.sites.filter(s => !zone || s.zone === zone);
+  const TH_D = ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'];
+  const all = list.reduce((a, s) => { a.req += s.today.required; a.cov += s.today.covered; a.gap += s.today.gap; a.covers += s.today.people.filter(p => p.cover).length; a.leave += s.today.people.filter(p => /^ลา/.test(p.status)).length; return a; }, {req: 0, cov: 0, gap: 0, covers: 0, leave: 0});
+  const tagOf = st => /^ลา/.test(st) ? 'b' : /^ขาด/.test(st) ? 'r' : /^ยังไม่มา|^จะมา|^หยุด|^ย้ายไป/.test(st) ? 'm' : '';
+  const canAssign = S.mgr.perms.indexOf('shifts') >= 0;
+  let h = head + '<div class="card"><div class="monthbar" style="margin:0"><button id="bp" aria-label="วันก่อน">‹</button><b style="font-size:22px">' + (B.date === localDay() ? 'วันนี้ · ' : '') + thDate(B.date) + '</b><button id="bn" aria-label="วันถัดไป">›</button></div></div>' +
+    (zones.length > 1 ? '<div class="sub2">' + ['', ...zones].map(z => '<button data-z="' + esc(z) + '" class="' + (z === zone ? 'on' : '') + '">' + (z ? 'โซน ' + esc(z) : 'ทุกโซน') + ' (' + B.sites.filter(s => !z || s.zone === z).length + ')</button>').join('') + '</div>' : '') +
+    '<div class="kpis"><div class="kpi"><div class="l">' + esc(sw) + 'ที่ขาดคน</div><div class="v" style="color:' + (all.gap ? 'var(--r)' : 'var(--g)') + '">' + list.filter(s => s.today.gap).length + ' / ' + list.length + '</div></div>' +
+    '<div class="kpi"><div class="l">คนที่มี / ที่ต้องมี</div><div class="v">' + all.cov + ' / ' + all.req + '</div></div>' +
+    '<div class="kpi"><div class="l">ลา</div><div class="v" style="color:var(--b)">' + all.leave + '</div></div>' +
+    '<div class="kpi"><div class="l">มาแทน / ย้ายมาช่วย</div><div class="v" style="color:#7a3fa0">' + all.covers + '</div></div></div>';
+  if (!B.sites.length) h += '<div class="card sub">ยังไม่มี' + esc(sw) + ' เพิ่มได้ที่ ตั้งค่า > จุดทำงาน</div>';
+  h += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px">' + list.slice().sort((a, b) => b.today.gap - a.today.gap).map(s => {
+    const t = s.today;
+    return '<div class="card" style="margin:0;border-top:6px solid ' + (t.gap ? 'var(--r)' : 'var(--g2)') + '"><div class="row" style="align-items:flex-start;justify-content:space-between"><div style="flex:1 1 auto"><b style="font-size:21px">' + esc(s.name) + '</b><div class="sub" style="font-size:14px">โซน ' + esc(s.zone) + '</div></div>' +
+      '<div style="flex:0 0 auto;text-align:right">' + (t.gap ? '<span class="tag r" style="font-size:18px">ขาด ' + t.gap + ' คน</span>' : t.required ? '<span class="tag" style="font-size:18px">ครบ ' + t.covered + '/' + t.required + '</span>' : '<span class="tag m">ไม่มีกะ</span>') + '</div></div>' +
+      (t.people.length ? t.people.map(p => '<div class="dayrow" style="grid-template-columns:1fr auto;padding:8px 0;font-size:17px"><span><b>' + esc(p.name) + '</b>' + (p.cover ? ' <span class="tag" style="background:#f1e6f8;color:#7a3fa0">' + (p.coverFor ? 'แทน' + esc(p.coverFor) : 'มาช่วย') + '</span>' : '') +
+        '<br><span class="sub" style="font-size:14px">' + esc(p.start) + '–' + esc(p.end) + (p.inTime ? ' · เข้า ' + esc(p.inTime) : '') + (p.outTime ? ' ออก ' + esc(p.outTime) : '') + '</span></span><span class="tag ' + tagOf(p.status) + '">' + esc(p.status) + '</span></div>').join('') : '<div class="sub">ยังไม่มีคนประจำที่นี่</div>') +
+      '<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px">' + s.week.map(w => '<div title="' + thDate(w.date) + ': ' + w.covered + '/' + w.required + '" style="text-align:center;border-radius:8px;padding:4px 0;font-size:12px;line-height:1.25;background:' + (w.gap ? 'var(--rl)' : w.required ? 'var(--gl)' : '#f0ece2') + ';color:' + (w.gap ? 'var(--r)' : 'var(--ink)') + '">' + TH_D[new Date(w.date + 'T12:00:00Z').getUTCDay()] + '<br><b>' + (w.gap ? '-' + w.gap : '✓') + '</b></div>').join('') + '</div>' +
+      (t.gap && canAssign && B.date >= localDay() ? '<div style="margin-top:12px"><button class="btn o" data-find="' + esc(s.id) + '">หาคนแทน</button><div id="av_' + esc(s.id) + '"></div></div>' : '') + '</div>';
+  }).join('') + '</div>';
+  v.innerHTML = h;
+  const go = n => { S.bd = addDaysJ(B.date, n); drawBoard(head); };
+  $('bp').onclick = () => go(-1); $('bn').onclick = () => go(1);
+  v.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { S.zone = b.dataset.z; drawBoard(head); });
+  v.querySelectorAll('[data-find]').forEach(b => b.onclick = async () => {
+    const site = B.sites.find(s => s.id === b.dataset.find);
+    const absent = site.today.people.filter(p => /^ลา|^ขาด|^ยังไม่มา|^ย้ายไป/.test(p.status) && !p.cover);
+    busy(b, 'กำลังหา...');
+    let A; try { A = await act('available', {date: B.date, site: site.id}); } catch (e) { unbusy(b); return; }
+    b.remove();
+    $('av_' + site.id).innerHTML = '<div class="sub" style="margin:8px 0 4px">มาแทนใคร</div><select class="m" id="cf_' + esc(site.id) + '"><option value="">ไม่ระบุ (มาช่วยงาน)</option>' + absent.map((p, i) => '<option value="' + esc(p.id) + '"' + (i === 0 ? ' selected' : '') + '>' + esc(p.name) + ' (' + esc(p.status) + ')</option>').join('') + '</select>' +
+      (A.length ? A.map(a => '<div class="dayrow" style="grid-template-columns:1fr auto;padding:8px 0"><span><b>' + esc(a.name) + '</b><br><span class="sub" style="font-size:14px;color:' + (a.kind >= 3 ? 'var(--r)' : 'var(--mut)') + '">' + esc(a.note) + '</span></span>' + (a.kind === 4 ? '' : '<button class="btn" data-as="' + esc(a.id) + '">ให้ไปแทน</button>') + '</div>').join('') : '<div class="sub">ไม่มีใครว่าง</div>');
+    $('av_' + site.id).querySelectorAll('[data-as]').forEach(x => x.onclick = () => act('assignCover', {date: B.date, site: site.id, id: x.dataset.as, coverFor: $('cf_' + site.id).value}, 'จัดคนแทนแล้ว (แจ้งใน LINE ให้แล้ว)').then(() => drawBoard(head)));
+  });
+}
+
+/* ---------- ตารางกะ ---------- */
+async function drawShifts(head) {
+  const v = $('view');
+  v.innerHTML = head + '<div class="card sub">กำลังโหลด...</div>';
+  let W;
+  try { W = await act('shiftWeek', {from: S.wk}); } catch (e) { return; }
+  S.wk = W.from;
+  const TH_D = ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'];
+  const cellHtml = c => {
+    if (c.leave) return '<span class="tag b">' + esc(c.leave) + '</span>';
+    if (c.type === 'holiday') return '<span class="tag b">' + esc(c.holName) + '</span>';
+    if (c.type === 'off') return '<span class="tag m">หยุด</span>' + (c.custom ? ' <span title="เปลี่ยนจากปกติ">✎</span>' : '');
+    return '<span style="font-variant-numeric:tabular-nums' + (c.custom ? ';color:var(--o);font-weight:700' : '') + '">' + esc(c.start) + '–' + esc(c.end) + '</span>' + (c.siteName ? '<div style="font-size:12px;color:#7a3fa0">@' + esc(c.siteName) + '</div>' : '');
+  };
+  v.innerHTML = head + '<div class="card"><div class="monthbar" style="margin:0"><button id="wp" aria-label="สัปดาห์ก่อน">‹</button><b style="font-size:20px">' + thDate(W.dates[0]) + ' – ' + thDate(W.dates[6]) + '</b><button id="wn" aria-label="สัปดาห์ถัดไป">›</button></div></div>' +
+    '<div class="card scroll"><table class="mt"><thead><tr><th>ชื่อ</th>' + W.dates.map(d => '<th style="text-align:center' + (d === W.today ? ';color:var(--g);font-weight:700' : '') + '">' + TH_D[new Date(d + 'T12:00:00Z').getUTCDay()] + ' ' + Number(d.slice(8)) + '</th>').join('') + '</tr></thead><tbody>' +
+    W.rows.map((r, ri) => '<tr><td><b>' + esc(r.name) + '</b><div class="sub" style="font-size:13px">ปกติ ' + esc(r.start) + '–' + esc(r.end) + '</div></td>' +
+      r.cells.map((c, ci) => '<td style="text-align:center;cursor:pointer;white-space:nowrap" data-r="' + ri + '" data-c="' + ci + '">' + cellHtml(c) + '</td>').join('') + '</tr>').join('') +
+    '</tbody></table><div class="sub" style="font-size:14px;margin-top:8px">แตะช่องเพื่อเปลี่ยน · <span style="color:var(--o);font-weight:700">สีส้ม</span> = เวลาที่เปลี่ยนจากปกติ · วันหยุดนักขัตฤกษ์ตั้งได้ที่ ตั้งค่า > วันหยุด</div></div><div id="shEd"></div>';
+  $('wp').onclick = () => { S.wk = addDaysJ(W.from, -7); drawShifts(head); };
+  $('wn').onclick = () => { S.wk = addDaysJ(W.from, 7); drawShifts(head); };
+  v.querySelectorAll('td[data-r]').forEach(td => td.onclick = () => {
+    const r = W.rows[td.dataset.r], c = r.cells[td.dataset.c], d = W.dates[td.dataset.c];
+    const cur = c.custom ? (c.type === 'off' ? 'หยุด' : 'ทำงาน') : 'ปกติ';
+    $('shEd').innerHTML = '<div class="card"><h2 style="font-size:22px">' + esc(r.name) + ' · ' + thDate(d) + '</h2>' +
+      '<div class="sub2" id="sht">' + [['ปกติ', 'ตามปกติ'], ['หยุด', 'ให้หยุด'], ['ทำงาน', 'ทำงาน (เปลี่ยนเวลา / มาแทน)']].map(([k, t]) => '<button data-k="' + k + '" class="' + (cur === k ? 'on' : '') + '">' + t + '</button>').join('') + '</div>' +
+      '<div class="row" id="shtm"><div><label class="m" for="shs">เข้า</label><input class="m" type="time" id="shs" value="' + esc(c.start) + '"></div><div><label class="m" for="she">ออก</label><input class="m" type="time" id="she" value="' + esc(c.end) + '"></div></div>' +
+      ((S.mgr.sites || []).length ? '<div id="shsiteW"><label class="m" for="shsite">ทำงานที่</label><select class="m" id="shsite"><option value="">จุดประจำ</option>' + S.mgr.sites.map(s => '<option value="' + esc(s.id) + '"' + (c.site && c.site === s.id ? ' selected' : '') + '>' + esc(s.zone) + ' · ' + esc(s.name) + '</option>').join('') + '</select></div>' : '') +
+      '<label class="m" for="shn">หมายเหตุ (ป้าๆ จะเห็น)</label><input class="m" id="shn" value="' + esc(c.note) + '" placeholder="เช่น สลับวันหยุดกับป้าน้อย">' +
+      '<div class="row" style="margin-top:12px"><button class="btn" id="shSave">บันทึก</button></div></div>';
+    let type = cur;
+    const sync = () => { $('shtm').style.display = type === 'ทำงาน' ? '' : 'none'; if ($('shsiteW')) $('shsiteW').style.display = type === 'ทำงาน' ? '' : 'none'; document.querySelectorAll('#sht button').forEach(b => b.classList.toggle('on', b.dataset.k === type)); };
+    document.querySelectorAll('#sht button').forEach(b => b.onclick = () => { type = b.dataset.k; sync(); });
+    sync();
+    $('shSave').onclick = () => act('saveShift', {id: r.id, date: d, type: type, start: $('shs').value, end: $('she').value, note: $('shn').value, site: $('shsite') ? $('shsite').value : '', coverFor: c.coverFor || ''}, 'บันทึกตารางกะแล้ว').then(() => drawShifts(head));
+    $('shEd').scrollIntoView({behavior: 'smooth'});
+  });
+}
+const addDaysJ = (d, n) => new Date(new Date(d + 'T12:00:00Z').getTime() + n * 864e5).toISOString().slice(0, 10);
+
+/* ---------- แจ้งของหมด / เสีย ---------- */
+async function drawReports(head) {
+  const v = $('view');
+  v.innerHTML = head + '<div class="card sub">กำลังโหลด...</div>';
+  let R;
+  try { R = await act('reportList', {}); } catch (e) { return; }
+  const open = R.filter(r => r.status !== 'เสร็จแล้ว'), done = R.filter(r => r.status === 'เสร็จแล้ว');
+  const card = r => '<div class="card"><div class="row" style="align-items:flex-start"><div><span class="tag ' + (r.kind === 'ของเสีย' ? 'r' : r.kind === 'ของหมด' ? 'o' : 'm') + '">' + esc(r.kind) + '</span> <b style="font-size:20px">' + esc(r.text) + '</b>' +
+    '<div class="sub">' + esc(r.name) + ' · ' + esc(r.at) + (r.by ? ' · ' + esc(r.status) + ' (' + esc(r.by) + ')' : '') + '</div>' +
+    (r.hasPhoto ? '<button class="btn sec" style="margin-top:8px" data-ph="' + esc(r.no) + '">ดูรูป</button><div id="ph_' + esc(r.no) + '"></div>' : '') + '</div>' +
+    '<div class="row" style="flex:0 0 auto">' + (r.status === 'รอดำเนินการ' ? '<button class="btn o" data-st="กำลังจัดการ" data-no="' + esc(r.no) + '">กำลังจัดการ</button>' : '') +
+    (r.status !== 'เสร็จแล้ว' ? '<button class="btn" data-st="เสร็จแล้ว" data-no="' + esc(r.no) + '">เสร็จแล้ว</button>' : '<span class="tag">✓ เสร็จแล้ว</span>') + '</div></div></div>';
+  v.innerHTML = head + '<h2>ยังไม่เสร็จ (' + open.length + ')</h2>' + (open.length ? open.map(card).join('') : '<div class="card sub">ไม่มีเรื่องค้าง</div>') +
+    '<details><summary>เสร็จแล้ว (' + done.length + ')</summary>' + done.map(card).join('') + '</details>';
+  v.querySelectorAll('[data-st]').forEach(b => b.onclick = () => act('updateReport', {no: b.dataset.no, status: b.dataset.st}, 'อัปเดตแล้ว').then(() => { loadMgr(); }));
+  v.querySelectorAll('[data-ph]').forEach(b => b.onclick = async () => {
+    busy(b, 'กำลังโหลด...');
+    try { const src = await act('reportPhoto', {no: b.dataset.ph}); const img = document.createElement('img'); img.src = src; img.alt = ''; img.style.cssText = 'max-width:100%;max-height:360px;border-radius:12px;margin-top:8px'; $('ph_' + b.dataset.ph).appendChild(img); b.remove(); }
+    catch (e) { unbusy(b); }
+  });
+}
+
+function drawSettings(head) {
+  const v = $('view'), X = S.mgr.settings;
+  const sub = S.sub.settings || 'emps';
+  let h = head + subNav('settings', [['emps', 'พนักงาน'], ['sites', 'จุดทำงาน'], ['users', 'ผู้ใช้ & สิทธิ์'], ['rules', 'กติกา / ชื่อแอป'], ['hol', 'วันหยุด'], ['line', 'LINE แจ้งเตือน']]);
+  if (sub === 'emps') {
+    h += '<div class="card"><h2 id="eT">เพิ่มพนักงาน</h2><input type="hidden" id="eid">' +
+      '<div class="row"><div><label class="m" for="en">ชื่อ (ที่ป้าๆ จะเห็นตอนเลือก)</label><input class="m" id="en" placeholder="ป้าแดง"></div><div><label class="m" for="er">ตำแหน่ง</label><input class="m" id="er" placeholder="แม่บ้าน / คนสวน"></div></div>' +
+      '<div class="row"><div><label class="m" for="ew">ค่าแรง/วัน (บาท)</label><input class="m" id="ew" type="number" inputmode="decimal"></div><div><label class="m" for="ep">PIN (ว่าง = สุ่มให้)</label><input class="m" id="ep" inputmode="numeric"></div></div>' +
+      '<div class="row"><div><label class="m" for="es">เวลาเข้า</label><input class="m" id="es" type="time" value="08:00"></div><div><label class="m" for="ee">เวลาออก</label><input class="m" id="ee" type="time" value="17:00"></div></div>' +
+      '<div class="row"><div><label class="m" for="eo">OT บาท/ชม. (ว่าง = ตามกติกา)</label><input class="m" id="eo" type="number" inputmode="decimal"></div><div><label class="m" for="el">หักสาย บาท/นาที (ว่าง = ไม่หัก)</label><input class="m" id="el" type="number" inputmode="decimal"></div></div>' +
+      '<label class="m">ทำงานที่จุดไหน (ไม่เลือก = ทุกจุด)</label><div class="row" id="ex">' + X.sites.map(s => '<label style="flex:0 0 auto"><input type="checkbox" value="' + esc(s.id) + '"> ' + esc(s.name) + '</label>').join('') + '</div>' +
+      '<label style="display:block;margin-top:10px"><input type="checkbox" id="ea" checked> ใช้งานอยู่</label>' +
+      '<label style="display:block;margin-top:6px"><input type="checkbox" id="eord"> สั่งของได้ (หัวหน้าแม่บ้าน)</label>' +
+      '<label class="m" for="ebd">วันเกิด (วัน/เดือน เช่น 18/12)</label><input class="m" id="ebd" placeholder="18/12" style="max-width:200px">' +
+      '<div class="row" style="margin-top:12px"><button class="btn" id="esv">บันทึก</button><button class="btn sec" id="ecl">ล้าง</button></div></div>' +
+      X.emps.map(e => '<div class="card"><div class="row" style="align-items:center"><div><b style="font-size:20px">' + esc(e.name) + '</b> <span class="sub">' + esc(e.role) + '</span><div>ค่าแรง ' + money(e.wage) + ' บาท/วัน · ' + esc(e.start) + '–' + esc(e.end) + ' · PIN <b>' + esc(e.pin) + '</b></div>' +
+        '<div>' + (e.bound ? '<span class="tag">ผูกมือถือแล้ว</span>' : '<span class="tag m">ยังไม่ผูกมือถือ</span>') + (e.active ? '' : ' <span class="tag r">ปิดใช้งาน</span>') + (e.canOrder ? ' <span class="tag b">สั่งของได้</span>' : '') + '</div></div>' +
+        '<div class="row" style="flex:0 0 auto"><button class="btn sec" data-ed="' + esc(e.id) + '">แก้ไข</button>' + (e.bound ? '<button class="btn del" data-rs="' + esc(e.id) + '">รีเซ็ตมือถือ</button>' : '') + '</div></div></div>').join('');
+    v.innerHTML = h;
+    const fill = e => { $('eid').value = e ? e.id : ''; $('eT').textContent = e ? 'แก้ไข ' + e.name : 'เพิ่มพนักงาน';
+      $('en').value = e ? e.name : ''; $('er').value = e ? e.role : ''; $('ew').value = e ? e.wage : ''; $('ep').value = e ? e.pin : '';
+      $('es').value = e ? e.start : '08:00'; $('ee').value = e ? e.end : '17:00'; $('eo').value = e && e.otPerHour !== '' ? e.otPerHour : ''; $('el').value = e && e.latePerMin !== '' ? e.latePerMin : '';
+      const ss = e && e.sites ? e.sites.split(',') : []; document.querySelectorAll('#ex input').forEach(c => c.checked = ss.indexOf(c.value) >= 0); $('ea').checked = e ? e.active : true; $('eord').checked = !!(e && e.canOrder); $('ebd').value = e && e.bday ? e.bday : ''; };
+    $('ecl').onclick = () => fill(null);
+    $('esv').onclick = () => act('saveEmp', {id: $('eid').value, name: $('en').value.trim(), role: $('er').value.trim(), wage: $('ew').value, pin: $('ep').value.trim(),
+      start: $('es').value, end: $('ee').value, otPerHour: $('eo').value, latePerMin: $('el').value,
+      sites: [...document.querySelectorAll('#ex input:checked')].map(c => c.value).join(','), active: $('ea').checked, canOrder: $('eord').checked, bday: $('ebd').value}).then(r => { say('บันทึกแล้ว · PIN ของคนนี้คือ ' + r.pin, true); reload(); });
+    v.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { fill(X.emps.find(e => e.id === b.dataset.ed)); window.scrollTo(0, 0); });
+    v.querySelectorAll('[data-rs]').forEach(b => b.onclick = () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'ยืนยันรีเซ็ต'; return; } act('resetDevice', {id: b.dataset.rs}, 'รีเซ็ตแล้ว ให้เปิดแอปบนมือถือใหม่แล้วเลือกชื่ออีกครั้ง').then(reload); });
+  }
+  if (sub === 'sites') {
+    h += '<div class="card"><h2>ปักหมุดจุดทำงาน</h2><div class="sub">ง่ายสุด: ไปยืนตรงที่ทำงาน แล้วกด "ใช้ตำแหน่งที่ยืนอยู่"</div>' +
+      '<input type="hidden" id="sid"><div class="row"><div><label class="m" for="sn">ชื่อจุด / โครงการ</label><input class="m" id="sn" placeholder="บ้านใหญ่ / คอนโด A"></div><div><label class="m" for="sz">โซน</label><input class="m" id="sz" list="zl" placeholder="เช่น บางนา"><datalist id="zl">' + [...new Set(X.sites.map(s => s.zone))].map(z => '<option value="' + esc(z) + '">').join('') + '</datalist></div></div>' +
+      '<div class="row"><div><label class="m" for="sr">รัศมี (เมตร)</label><input class="m" id="sr" type="number" value="100"></div><div><label class="m" for="sq">คนที่ต้องมีต่อวัน (ว่าง = ตามจำนวนคนประจำ)</label><input class="m" id="sq" type="number" min="0"></div></div>' +
+      '<label class="m" for="sl">พิกัด หรือวางลิงก์ Google Maps</label><input class="m" id="sl" placeholder="13.7563, 100.5018">' +
+      '<div class="row" style="margin-top:12px"><button class="btn sec" id="here">ใช้ตำแหน่งที่ยืนอยู่</button><button class="btn" id="ss">บันทึกจุด</button></div></div>' +
+      (X.sites.length ? [...new Set(X.sites.map(s => s.zone))].map(z => '<div class="card"><h2 style="font-size:20px">โซน ' + esc(z) + '</h2>' + X.sites.filter(s => s.zone === z).map(s => '<div class="dayrow" style="grid-template-columns:1fr auto"><span><b>' + esc(s.name) + '</b> <span class="sub">(' + esc(s.id) + ') รัศมี ' + s.radius + ' ม. · ต้องมี ' + (s.required == null ? 'ตามคนประจำ' : s.required + ' คน') + '</span><br><a class="sub" target="_blank" href="https://www.google.com/maps?q=' + s.lat + ',' + s.lng + '">ดูบนแผนที่</a></span><span class="row" style="flex:0 0 auto"><button class="btn sec" data-es="' + esc(s.id) + '">แก้</button><button class="btn del" data-ds="' + esc(s.id) + '">ลบ</button></span></div>').join('') + '</div>').join('') : '<div class="card sub">ยังไม่มีจุด ป้าๆ จะลงเวลาไม่ได้จนกว่าจะปักหมุด</div>') +
+      '<div class="card sub" style="font-size:15px">พนักงานแต่ละคน: จุดแรกที่เลือกในหน้า "พนักงาน" = จุดประจำ ถ้าไม่เลือกจุดเลย = ตัวสำรอง ไปแทนได้ทุกที่</div>';
+    v.innerHTML = h;
+    $('here').onclick = () => { const b = $('here'); busy(b, 'กำลังหา...');
+      navigator.geolocation.getCurrentPosition(p => { $('sl').value = p.coords.latitude.toFixed(6) + ', ' + p.coords.longitude.toFixed(6); unbusy(b); b.textContent = 'ได้แล้ว (คลาด ' + Math.round(p.coords.accuracy) + ' ม.)'; },
+        () => { unbusy(b); say('หาตำแหน่งไม่ได้ อนุญาตตำแหน่งให้เบราว์เซอร์ก่อน'); }, {enableHighAccuracy: true, timeout: 20000, maximumAge: 0}); };
+    $('ss').onclick = () => { const ll = parseLL($('sl').value); if (!ll) { say('อ่านพิกัดไม่ออก ใส่แบบ 13.7563, 100.5018 หรือวางลิงก์ที่มีพิกัด'); return; }
+      act('saveSite', {id: $('sid').value, name: $('sn').value.trim(), zone: $('sz').value.trim(), required: $('sq').value, lat: ll[0], lng: ll[1], radius: $('sr').value}, 'บันทึกจุดแล้ว').then(reload); };
+    v.querySelectorAll('[data-es]').forEach(b => b.onclick = () => { const s = X.sites.find(x => x.id === b.dataset.es);
+      $('sid').value = s.id; $('sn').value = s.name; $('sz').value = s.zone === 'ไม่ระบุโซน' ? '' : s.zone; $('sr').value = s.radius; $('sq').value = s.required == null ? '' : s.required; $('sl').value = s.lat + ', ' + s.lng; window.scrollTo(0, 0); });
+    v.querySelectorAll('[data-ds]').forEach(b => b.onclick = () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'ยืนยันลบ'; return; } act('deleteSite', {id: b.dataset.ds}, 'ลบจุดแล้ว').then(reload); });
+  }
+  if (sub === 'users') {
+    h += '<div class="card"><h2>เพิ่มผู้ใช้</h2><div class="sub">คนที่อยู่ในรายชื่อนี้ ล็อกอินด้วยอีเมลของตัวเองได้ ระบบจะส่งรหัสไปให้ทางอีเมล</div>' +
+      '<div class="row"><div><label class="m" for="ue">อีเมล</label><input class="m" id="ue" type="email"></div><div><label class="m" for="un">ชื่อ</label><input class="m" id="un"></div><div><label class="m" for="ur">สิทธิ์</label><select class="m" id="ur"><option>หัวหน้างาน</option><option>บัญชี</option><option>จัดซื้อ</option><option>เจ้าของ</option></select></div></div>' +
+      '<div class="row" style="margin-top:12px"><button class="btn" id="us">บันทึก</button></div>' +
+      '<div class="sub" style="font-size:15px;margin-top:10px">หัวหน้างาน: ดูทุกคน อนุมัติลา แก้เวลา จัดงาน (ไม่เห็นเงิน) · บัญชี: ดูวันนี้ + ค่าแรงทั้งหมด · จัดซื้อ: ใบเบิก ใบจัดของ สต๊อก · เจ้าของ: ทุกอย่าง + ตั้งค่า</div></div>' +
+      '<div class="card scroll"><table class="mt"><thead><tr><th>อีเมล</th><th>ชื่อ</th><th>สิทธิ์</th><th></th></tr></thead><tbody>' +
+      (X.users.length ? X.users.map(u => '<tr><td>' + esc(u.email) + '</td><td>' + esc(u.name) + '</td><td><span class="tag">' + esc(u.role) + '</span>' + (u.active ? '' : ' <span class="tag m">ปิด</span>') + '</td><td class="n"><button class="btn del" data-du="' + esc(u.email) + '">ลบ</button></td></tr>').join('') : '<tr><td colspan="4" class="sub">ยังไม่มีผู้ใช้ ใส่อีเมลของคุณเองเป็น "เจ้าของ" ก่อน</td></tr>') +
+      '</tbody></table></div>';
+    v.innerHTML = h;
+    $('us').onclick = () => act('saveUser', {email: $('ue').value, name: $('un').value.trim(), role: $('ur').value}, 'บันทึกผู้ใช้แล้ว').then(reload);
+    v.querySelectorAll('[data-du]').forEach(b => b.onclick = () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'ยืนยันลบ'; return; } act('deleteUser', {email: b.dataset.du}, 'ลบผู้ใช้แล้ว').then(reload); });
+  }
+  if (sub === 'rules') {
+    const C = X.cfg;
+    h += '<div class="card"><h2>กติกาค่าแรงและ OT</h2>' + Object.keys(C).map((k, i) => '<label class="m" for="c' + i + '">' + esc(k) + '</label><input class="m" id="c' + i + '" data-k="' + esc(k) + '" value="' + esc(C[k]) + '">').join('') +
+      '<div class="row" style="margin-top:12px"><button class="btn" id="cs">บันทึกกติกา</button></div><div class="sub" style="font-size:15px;margin-top:10px">ตามกฎหมายแรงงาน OT วันทำงานปกติ = 1.5 เท่าของค่าแรงต่อชั่วโมง</div></div>';
+    v.innerHTML = h;
+    $('cs').onclick = () => { const cfg = {}; document.querySelectorAll('[data-k]').forEach(i => cfg[i.dataset.k] = i.value); act('saveCfg', {cfg: cfg}, 'บันทึกกติกาแล้ว').then(reload); };
+  }
+  if (sub === 'hol') {
+    h += '<div class="card"><h2>วันหยุดนักขัตฤกษ์ / วันหยุดบริษัท</h2><div class="sub">วันที่อยู่ในรายการนี้: ไม่มา = ' + 'ได้ค่าแรงปกติ (ถ้าตั้งไว้) · มาทำงาน = คิดเรทวันหยุด ตามกติกาในแท็บ "กติกาค่าแรง"</div>' +
+      '<div class="row"><div><label class="m" for="hd">วันที่</label><input class="m" type="date" id="hd"></div><div><label class="m" for="hn">ชื่อวันหยุด</label><input class="m" id="hn" placeholder="เช่น วันขึ้นปีใหม่"></div><button class="btn" id="hs">เพิ่ม</button></div></div>' +
+      '<div class="card"><div id="hl" class="sub">กำลังโหลด...</div></div>';
+    v.innerHTML = h;
+    $('hs').onclick = () => act('saveHoliday', {date: $('hd').value, name: $('hn').value.trim()}, 'เพิ่มวันหยุดแล้ว').then(() => drawSettings(head));
+    const H = X.holidays || [];
+    $('hl').innerHTML = H.length ? H.map(x => '<div class="dayrow" style="grid-template-columns:auto 1fr auto"><span class="tag b">' + thDate(x.date) + '</span><span>' + esc(x.name) + '</span><button class="btn del" data-dh="' + esc(x.date) + '">ลบ</button></div>').join('') : 'ยังไม่มีวันหยุด';
+    v.querySelectorAll('[data-dh]').forEach(b => b.onclick = () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'ยืนยันลบ'; return; } act('deleteHoliday', {date: b.dataset.dh}, 'ลบแล้ว').then(reload); });
+  }
+  if (sub === 'line') {
+    h += '<div class="card" id="lineBox"><div class="sub">กำลังโหลด...</div></div>' +
+      '<div class="card"><h2 style="font-size:22px">ตั้งค่าครั้งแรก</h2><ol style="padding-left:22px;margin:0;line-height:1.8">' +
+      '<li>เข้า <b>developers.line.biz</b> สร้าง Provider แล้วสร้าง <b>Messaging API channel</b> (หรือใช้บัญชี LINE OA ที่มีอยู่ เปิด Messaging API)</li>' +
+      '<li>แท็บ Messaging API กด <b>Issue</b> ที่ Channel access token แล้วคัดลอกมาวางด้านบน</li>' +
+      '<li>ตั้ง <b>Webhook URL</b> = ลิงก์แอปที่ลงท้าย /exec แล้วเปิด Use webhook</li>' +
+      '<li>หัวหน้าแอดบัญชีเป็นเพื่อน (หรือเชิญเข้ากลุ่มไลน์หัวหน้า) แล้วพิมพ์ <b>PRI</b> ในแชท</li>' +
+      '<li>กลับมาหน้านี้ กด <b>เพิ่มเป็นผู้รับ</b> แล้วกด <b>ส่งทดสอบ</b></li></ol>' +
+      '<div class="sub" style="font-size:14px;margin-top:8px">บัญชี LINE OA แบบฟรีส่งได้จำนวนจำกัดต่อเดือน ระบบรวมแจ้งเตือนหลายเรื่องเป็นข้อความเดียวเพื่อประหยัด ถ้าไม่ใส่ผู้รับ ระบบจะส่งหาทุกคนที่เป็นเพื่อน (นับโควตาตามจำนวนคน)</div></div>';
+    v.innerHTML = h;
+    (async () => {
+      let L; try { L = await act('lineInfo', {}); } catch (e) { return; }
+      const box = $('lineBox'); if (!box) return;
+      box.innerHTML = '<h2>LINE แจ้งเตือน</h2><div>' + (L.hasToken ? '<span class="tag">✓ เชื่อมแล้ว</span>' : '<span class="tag m">ยังไม่ได้เชื่อม</span>') +
+        (L.quota != null ? ' <span class="sub">ใช้ไป ' + (L.used || 0) + ' / ' + L.quota + ' ข้อความเดือนนี้</span>' : L.used != null ? ' <span class="sub">ใช้ไป ' + L.used + ' ข้อความเดือนนี้</span>' : '') + '</div>' +
+        (L.lastErr ? '<div class="msg err" style="font-size:16px;margin-top:10px">' + esc(L.lastErr) + '</div>' : '') +
+        '<label class="m" for="lt">Channel access token ' + (L.hasToken ? '(เว้นว่าง = ใช้ตัวเดิม)' : '') + '</label><input class="m" id="lt" type="password" autocomplete="off">' +
+        '<label class="m" for="lg">ผู้รับ (User ID / Group ID คั่นด้วย , · ว่าง = ส่งหาทุกคนที่เป็นเพื่อน)</label><textarea class="m" id="lg" rows="2">' + esc(L.targets.join(', ')) + '</textarea>' +
+        '<label class="m" for="lgs">ผู้รับเรื่องเบิกของ / ของใกล้หมด (ฝ่ายจัดซื้อ · ว่าง = ใช้ผู้รับด้านบน)</label><textarea class="m" id="lgs" rows="2">' + esc((L.supply || []).join(', ')) + '</textarea>' +
+        (L.seen.length ? '<div class="sub" style="margin-top:10px">แชทที่พิมพ์ PRI มาล่าสุด:</div>' + L.seen.map(s => '<div class="dayrow" style="grid-template-columns:auto 1fr auto"><span class="tag">' + esc(s.kind) + '</span><span style="font-size:14px;word-break:break-all">' + esc(s.id) + '<br><span class="sub">' + esc(s.at) + '</span></span>' + (L.targets.indexOf(s.id) < 0 ? '<button class="btn sec" data-add="' + esc(s.id) + '">เพิ่มเป็นผู้รับ</button>' : '<span class="tag">ผู้รับแล้ว</span>') + '</div>').join('') : '') +
+        '<div class="row" style="margin-top:12px"><button class="btn" id="ls">บันทึก</button><button class="btn sec" id="ltest">ส่งทดสอบ</button></div>';
+      box.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { const cur = $('lg').value.split(/[\s,]+/).filter(String); cur.push(b.dataset.add); $('lg').value = cur.join(', '); b.textContent = 'เพิ่มแล้ว กดบันทึก'; });
+      $('ls').onclick = () => act('saveLine', {token: $('lt').value.trim(), targets: $('lg').value, supply: $('lgs').value}, 'บันทึกแล้ว').then(() => drawSettings(head));
+      $('ltest').onclick = () => act('testLine', {}, 'ส่งแล้ว เช็กใน LINE ได้เลย');
+    })();
+  }
+  bindSub('settings');
+}
+
+function parseLL(s) {
+  s = String(s || '');
+  const m = s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || s.match(/[?&](?:q|query|ll)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/) ||
+    s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || s.match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);
+  return m ? [Number(m[1]), Number(m[2])] : null;
+}
+
+if (MODE === 'admin') startMgr(); else boot();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

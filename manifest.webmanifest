@@ -1,0 +1,17 @@
+{
+  "name": "PRI SYSTEM",
+  "short_name": "PRI SYSTEM",
+  "description": "ลงเวลาเข้า-ออกงาน ขอลา ดูค่าแรง",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1d5a3b",
+  "theme_color": "#1d5a3b",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
